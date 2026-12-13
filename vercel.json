@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build -- --mode hosted",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/city.py": {
+      "maxDuration": 30,
+      "includeFiles": "{server/**,data/gtfs.sqlite}",
+      "excludeFiles": "{docs/**,tests/**,src/**,scripts/**,public/**,dist/**,node_modules/**,.scratch/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:operation", "destination": "/api/city?op=:operation" }
+  ]
+}

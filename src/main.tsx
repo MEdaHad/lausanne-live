@@ -1,3 +1,4 @@
+import { subscribe } from './feed'
 import { walk } from './walk'
 import { Ride, type Trip, type Lens, fleet } from './transport'
 import { useService, Picker, LineView, ServiceStrip } from './live'
@@ -312,16 +313,18 @@ function App() {
     updateSun()
     const minute = setInterval(updateSun, 60000)
     const timer = setInterval(() => tick(Math.floor(now())), 1000)
-    const stream = new EventSource('/api/stream')
-    stream.onmessage = (e) => {
-      const data = JSON.parse(e.data)
-      const drift = data.now - Date.now() / 1000
-      if (Math.abs(drift - offset.current) > 2) offset.current = drift
-      setConnected(true)
-      if (Object.keys(data.sources).length) setSources((old) => ({ ...old, ...data.sources }))
-    }
-    stream.onerror = () => setConnected(false)
-    fetch('/api/routes')
+    const unsubscribe = subscribe(
+      ({ sources }, clock) => {
+        if (clock !== undefined) {
+          const drift = clock - Date.now() / 1000
+          if (Math.abs(drift - offset.current) > 2) offset.current = drift
+          setConnected(true)
+        }
+        if (Object.keys(sources).length) setSources((old) => ({ ...old, ...sources }))
+      },
+      () => setConnected(false),
+    )
+    fetch(import.meta.env.MODE === 'hosted' ? '/routes.json' : '/api/routes')
       .then((r) => r.json())
       .then((d) => {
         setAll(d.routes)
@@ -329,7 +332,7 @@ function App() {
       })
       .catch(() => error((old) => [...old, 'routes']))
     return () => {
-      stream.close()
+      unsubscribe()
       clearInterval(timer)
       clearInterval(minute)
       renderer.close()

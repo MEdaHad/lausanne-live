@@ -1,6 +1,7 @@
 """MeteoSwiss STAC products, cropped to a single WGS84 tile over Lac Léman."""
 
 import asyncio
+import base64
 import csv
 import hashlib
 import io
@@ -51,6 +52,19 @@ def _store(png: bytes) -> str:
     while len(_images) > 48:
         _images.popitem(last=False)
     return f"/api/weather/{token}.png"
+
+
+def portable(data):
+    """Keep tiny image tiles with their metadata across serverless instances."""
+
+    def embed(item):
+        key = item["url"].removeprefix("/api/weather/").removesuffix(".png")
+        payload = base64.b64encode(_images[key]).decode("ascii")
+        return {**item, "url": f"data:image/png;base64,{payload}"}
+
+    if "frames" in data:
+        return {**data, "frames": [embed(item) for item in data["frames"]]}
+    return embed(data)
 
 
 def _png(rgba: np.ndarray) -> bytes:

@@ -17,4 +17,14 @@ LausanneLive*.zip
 !.env.example
 public/cesium/
 .data/
-
+Launch/
+*.mp3
+*.wav
+*.aac
+*.ogg
+*.m4a
+*.mkv
+*.mov
+*.srt
+*.vtt
+.vercel/
