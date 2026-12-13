@@ -15,6 +15,7 @@ export default defineConfig({
     react(),
     {
       name: 'regional-route-geometry',
+      apply: (_, env) => env.mode === 'hosted',
       generateBundle() {
         this.emitFile({
           type: 'asset',
