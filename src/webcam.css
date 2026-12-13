@@ -1,0 +1,182 @@
+.ll-cam {
+  color: #526270;
+  font-size: 12px;
+  line-height: 1.5;
+  padding-top: 4px;
+}
+.ll-cam :is(button, a),
+.ll-cam-player :is(button, a) {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.ll-cam :is(button, a):focus-visible,
+.ll-cam-player :is(button, a):focus-visible {
+  outline: 2px solid #0574ca;
+  outline-offset: 3px;
+}
+.ll-cam-meta,
+.ll-cam-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ll-cam-row svg {
+  flex: none;
+}
+.ll-cam-meta {
+  color: #182f40;
+  margin-bottom: 14px;
+}
+.ll-cam-meta span {
+  margin-left: auto;
+  background: #edf4f6;
+  padding: 4px 8px;
+  color: #395365;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.ll-cam .ll-cam-link,
+.ll-cam-consent button {
+  display: flex;
+  background: #163c54;
+  color: white;
+  min-height: 40px;
+  width: 100%;
+  font-weight: 600;
+  border-radius: 9px;
+  font-size: 13px;
+  margin-top: 15px;
+}
+.ll-cam .ll-cam-link:hover,
+.ll-cam-consent button:hover {
+  background: #215472;
+}
+.ll-cam .ll-cam-report {
+  width: 100%;
+  min-height: 34px;
+  margin-top: 4px;
+  font-size: 11px;
+}
+.ll-cam .ll-cam-report:hover {
+  color: #122633;
+}
+.ll-cam-help,
+.ll-cam-consent {
+  padding: 12px;
+  background: #f0f5f7;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+.ll-cam p {
+  margin: 0 0 6px;
+}
+.ll-cam-help a {
+  text-decoration: underline;
+}
+.ll-cam-help button {
+  display: flex;
+  min-height: 36px;
+  font-weight: 600;
+  color: #163c54;
+}
+.ll-cam-modes {
+  display: flex;
+  margin: 14px 0 10px;
+  padding: 3px;
+  background: #edf3f6;
+  border-radius: 10px;
+}
+.ll-cam-modes button {
+  flex: 1;
+  min-height: 36px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+.ll-cam-modes button[aria-pressed='true'] {
+  color: #163c54;
+  background: white;
+  box-shadow: 0 1px 4px #17374e1a;
+}
+.ll-cam-player {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  color: white;
+  background: #102636;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ll-cam-player.compare {
+  left: 50%;
+}
+.ll-cam-player iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  background: #0b1d2a;
+}
+.ll-cam-player :is(header, footer) {
+  position: static;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-height: 50px;
+  padding: 6px 18px;
+  color: inherit;
+  background: none;
+}
+.ll-cam-player span {
+  font-size: 12px;
+  color: #cadee7;
+}
+.ll-cam-player button {
+  margin-left: auto;
+  height: 44px;
+  width: 44px;
+}
+.ll-cam-player footer {
+  justify-content: space-between;
+}
+.ll-cam-player footer a {
+  min-height: 38px;
+}
+.webcam-compare #map {
+  width: 50% !important;
+}
+@media (max-width: 760px) {
+  .ll-cam :is(a, button) {
+    min-height: 44px;
+  }
+  .ll-cam-player.compare {
+    left: 0;
+    top: 50%;
+    padding-top: 0;
+  }
+  .webcam-compare #map {
+    width: 100% !important;
+    height: 50% !important;
+  }
+  .ll-cam-player :is(header, footer) {
+    gap: 2px 8px;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-13T18:24:04.330Z",
+  "browser": "158.0.8127.108",
+  "first": {
+    "service": "2026-12-13/.ojp-92-2-T.1.TA.664.j27",
+    "phase": "moving",
+    "status": "estimated",
+    "surface": "true",
+    "leg": "17",
+    "progress": "0.9400"
+  },
+  "second": {
+    "service": "2026-12-13/.ojp-92-2-T.1.TA.664.j27",
+    "phase": "moving",
+    "status": "estimated",
+    "surface": "true",
+    "leg": "18",
+    "progress": "0.0000"
+  },
+  "polls": 3,
+  "errors": []
+}

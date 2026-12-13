@@ -1,0 +1,416 @@
+{
+  "type": "Current departure, daytime lighting override, no clock override",
+  "trace": [
+    {
+      "at": 1797186158246,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9176",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François16 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186159375,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9235",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François15 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186160401,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9294",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François14 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186161422,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9353",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François13 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186162453,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9412",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François12 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186163487,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9471",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François11 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186164504,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9529",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François10 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186165539,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9588",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François9 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186166570,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9647",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François8 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186167751,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9706",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François7 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186168770,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "10",
+      "progress": "0.9765",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:23Bel-Air19:2319:25Riponne-M. Béjart19:2519:27Valentin19:2619:28Vinet19:2719:30Beaulieu-Jomini19:2919:31Beaulieu19:2919:32Presbytère19:3019:33Bergières19:3219:34Grey19:3319:35Pierrefleur19:3419:36Parc Rivier19:3419:36Désert19:3719:3919:06 · Théâtre de Vidy+2 minNext stopSt-François6 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186169789,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.4273",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air19:23ChaseLeftRightExit"
+    },
+    {
+      "at": 1797186171327,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.4455",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air19:23ChaseLeftRightExit"
+    },
+    {
+      "at": 1797186172524,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.4545",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air19:23ChaseLeftRightExit"
+    },
+    {
+      "at": 1797186173615,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.4636",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air19:23ChaseLeftRightExit"
+    },
+    {
+      "at": 1797186174671,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.4727",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air19:23ChaseLeftRightExit"
+    },
+    {
+      "at": 1797186175685,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.4818",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air59 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186176893,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.4909",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air58 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186177953,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5000",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air57 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186178971,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5091",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air56 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186179987,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5182",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air55 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186181004,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5273",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air54 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186182035,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5364",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air53 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186183055,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5455",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air52 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186184071,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5545",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air51 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186185088,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5636",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air50 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186186122,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5727",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air49 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186187849,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.5909",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air47 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186188874,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6000",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air46 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186189907,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6091",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air45 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186190921,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6182",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air44 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186191937,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6273",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air43 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186192987,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6364",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air42 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186194041,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6455",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air41 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186195089,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6545",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air40 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186196104,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6636",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air39 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186197121,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6727",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air38 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186198170,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6818",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air37 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186199187,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.6909",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air36 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186200237,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.7091",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air34 sChaseLeftRightExit"
+    },
+    {
+      "at": 1797186201254,
+      "service": "2026-12-13/.ojp-92-2-T.1.TA.236.j27",
+      "phase": "moving",
+      "status": "estimated",
+      "surface": "true",
+      "leg": "11",
+      "progress": "0.7182",
+      "text": "2DésertPredictionStops and times · 24Théâtre de Vidy19:06Bellerive19:08Pêcheurs19:08Ouchy-Olympique19:1019:12Beau-Rivage19:1119:13Jordils19:1219:14Croix d'Ouchy19:1319:15Mont-Fleuri19:1419:16Closelet19:1519:17Mirabeau19:1619:18Georgette19:1819:20St-François19:2119:22Bel-Air19:2319:24Riponne-M. Béjart19:2519:26Valentin19:2619:27Vinet19:2719:29Beaulieu-Jomini19:2919:30Beaulieu19:2919:31Presbytère19:3019:32Bergières19:3219:33Grey19:3319:34Pierrefleur19:3419:35Parc Rivier19:3419:35Désert19:3719:3819:06 · Théâtre de Vidy+1 minNext stopBel-Air33 sChaseLeftRightExit"
+    }
+  ],
+  "errors": []
+}

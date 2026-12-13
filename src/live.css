@@ -1,0 +1,314 @@
+.app .serviceStrip {
+  width: min(530px, 95vw);
+  min-width: 0;
+  gap: 8px;
+  border-radius: 22px;
+  padding: 16px 19px;
+  font-variant-numeric: tabular-nums;
+}
+.serviceStrip .routeTitle {
+  min-width: 0;
+  gap: 10px;
+}
+.serviceStrip .routeTitle strong,
+.liveStop strong,
+.liveOrigin span,
+.lineStations strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.serviceStrip .routeTitle span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.serviceStrip[data-status='estimated'] .routeTitle span {
+  color: #9cdeff;
+}
+.serviceStrip[data-status='measured'] .routeTitle span {
+  color: #91ffcf;
+}
+.serviceStrip .routeTitle svg {
+  width: 15px;
+  height: 15px;
+}
+.serviceStrip .liveOrigin,
+.serviceStrip .liveStop {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.liveOrigin {
+  font-size: 12px;
+  color: #d0dcee;
+}
+.liveOrigin b {
+  margin-left: auto;
+  color: #85ecc2;
+  white-space: nowrap;
+}
+.liveOrigin .late {
+  color: #ffcc88;
+}
+.liveStop {
+  font-size: 14px;
+}
+.liveStop span {
+  color: #c5d4ec;
+  font-size: 12px;
+}
+.liveStop time {
+  font-weight: 650;
+  margin-left: auto;
+}
+.serviceBar {
+  width: 100%;
+  border-radius: 9px;
+  background: #ffffff36;
+  height: 4px;
+}
+.serviceBar i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  transition: width 1s linear;
+  background: #6ec5ff;
+}
+.serviceStrip .lenses {
+  margin-top: 4px;
+}
+.serviceStrip .lenses .dismissRun {
+  padding: 0;
+  min-width: 42px;
+  flex: 0;
+}
+.lineBackdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 48px 10px 200px;
+  color: #f5f9ff;
+  background: radial-gradient(ellipse at 50% 38%, #243f60ed, #061224f5 77%);
+  backdrop-filter: blur(16px);
+}
+.lineBackdrop section {
+  width: min(440px, 90vw);
+}
+.lineHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 640;
+  font-size: 20px;
+}
+.lineHeading b {
+  background: #266cde;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+.lineBackdrop p {
+  font-size: 13px;
+  color: #c1d3ee;
+}
+.lineStations {
+  position: relative;
+  margin: 46px 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 5vh, 44px);
+}
+.lineStations div {
+  display: grid;
+  grid-template-columns: 57px 16px 1fr;
+  gap: 18px;
+  align-items: center;
+  font-size: 17px;
+  height: 22px;
+}
+.lineStations div.past {
+  color: #94aac6;
+}
+.lineStations time {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.lineStations i {
+  border-radius: 50%;
+  height: 14px;
+  width: 14px;
+  background: #244266;
+  border: 3px solid #a8d8ff;
+  z-index: 1;
+}
+.lineStations:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 80px;
+  background: #669dd8;
+  width: 4px;
+}
+.lineStations span {
+  position: absolute;
+  left: 73px;
+  margin-top: 0;
+  transform: translateY(-50%);
+  border: 4px solid white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #268aff;
+  box-shadow: 0 0 0 7px #8fd4ff48;
+  z-index: 2;
+  transition: top 1s linear;
+}
+.lineStations {
+  padding: 0;
+}
+.lineStations div:first-child {
+  margin-top: -11px;
+}
+.lineStations div:last-of-type {
+  margin-bottom: -11px;
+}
+
+.boardRide {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  margin-left: auto;
+  background: #ddecff;
+  color: #1559b9;
+}
+.rideList small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  padding: 8px 8px 2px;
+  opacity: 0.8;
+}
+.app .allRuns {
+  color: #1559b9;
+  font-weight: 700;
+}
+@media (max-width: 850px) {
+  .app .serviceStrip {
+    padding: 12px;
+    gap: 7px;
+  }
+  .serviceStrip .routeTitle span {
+    font-size: 11px;
+  }
+  .serviceStrip .lenses button {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .app .journeys button {
+    padding: 0 6px;
+    min-width: 50px;
+  }
+  .map .modes button {
+    padding: 0 6px;
+  }
+  .lineStations div {
+    font-size: 14px;
+  }
+  .lineHeading {
+    font-size: 16px;
+  }
+}
+@media (max-width: 460px) {
+  .map .modes button {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .map .modes button svg {
+    display: none;
+  }
+  .app .journeys button {
+    font-size: 10px;
+    padding: 0 5px;
+  }
+}
+@media (max-height: 570px) {
+  .lineBackdrop {
+    padding: 58px 15px 170px;
+  }
+  .lineBackdrop p,
+  .lineHeading,
+  .serviceStrip .serviceBar,
+  .riding .serviceStrip .liveOrigin {
+    display: none;
+  }
+  .lineStations {
+    margin: 10px 0;
+  }
+  .app.riding .experience {
+    bottom: 20px;
+  }
+  .app.riding .serviceStrip {
+    padding: 7px 12px;
+    gap: 3px;
+  }
+}
+.serviceStrip .stopList {
+  justify-self: stretch;
+  order: 1;
+  min-width: 0;
+  font-size: 12px;
+}
+.serviceStrip .stopList summary {
+  cursor: pointer;
+  color: #d5e7ff;
+  text-align: center;
+  padding: 3px;
+}
+.serviceStrip .stopList ol {
+  position: relative;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  overflow: auto;
+  max-height: min(30vh, 235px);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.serviceStrip .stopList li {
+  display: flex;
+  padding: 8px 12px;
+  gap: 12px;
+  border-top: 1px solid #fff2;
+}
+.serviceStrip .stopList li[aria-current] {
+  background: #c0dbff24;
+  font-weight: 700;
+}
+.stopList li span {
+  margin-right: auto;
+}
+.stopList s {
+  color: #c5d3e6;
+}
+.stopList s + time {
+  color: #ffd099;
+}
+.serviceStrip .lenses {
+  order: 2;
+}
+@media (max-height: 620px) {
+  .serviceStrip .stopList ol {
+    max-height: 20vh;
+  }
+  .serviceStrip details[open] ~ small {
+    display: none;
+  }
+}

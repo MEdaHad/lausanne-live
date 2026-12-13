@@ -1,0 +1,825 @@
+{
+  "timestamp": "2026-12-13T17:32:12.253Z",
+  "url": "http://127.0.0.1:5173/",
+  "method": "Chrome headless, real elapsed time between Cesium postRender events. Stalls are intervals over 50 ms. Tile overlap reports concurrent pending work, not proof that it caused a stall. A forced GC at baseline and every second exit gives comparable live heap samples. Frame timing excludes these GC checks. Tile memory is Cesium estimated GPU tile bytes, not total VRAM. Mobile is desktop GPU emulation at DPR 1.",
+  "runs": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "mobileEmulation": false,
+      "metrics": [
+        {
+          "name": "opening",
+          "elapsedMs": 4800,
+          "frames": 270,
+          "fps": 56.25,
+          "intervalMs": {
+            "p50": 16.6,
+            "p95": 19.1,
+            "p99": 71.5,
+            "max": 95.1
+          },
+          "stallsOver50ms": 6,
+          "stallsOver100ms": 0,
+          "stallsDuringTileLoading": 6,
+          "framesDuringTileLoading": 270,
+          "peakPendingTiles": 223,
+          "memory": [
+            {
+              "timeMs": 7399,
+              "usedHeapMiB": 318.9,
+              "buildingTilesMiB": 7.3,
+              "primitives": 80,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 8412,
+              "usedHeapMiB": 361.7,
+              "buildingTilesMiB": 17.1,
+              "primitives": 80,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 9457,
+              "usedHeapMiB": 271.7,
+              "buildingTilesMiB": 17.1,
+              "primitives": 80,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 10464,
+              "usedHeapMiB": 301.8,
+              "buildingTilesMiB": 17.1,
+              "primitives": 80,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 11465,
+              "usedHeapMiB": 341,
+              "buildingTilesMiB": 17.1,
+              "primitives": 80,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 12200,
+              "usedHeapMiB": 346.3,
+              "buildingTilesMiB": 17.1,
+              "primitives": 80,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            }
+          ],
+          "pose": [
+            6.628819999999999,
+            46.51095000000001,
+            434.9999999990538,
+            200,
+            -13.999999999999982
+          ],
+          "sky": {
+            "day": 0,
+            "rain": 0,
+            "cloud": 0.38999998836168887,
+            "wet": 0
+          },
+          "following": null
+        },
+        {
+          "name": "street-look",
+          "elapsedMs": 3812,
+          "frames": 229,
+          "fps": 60.08,
+          "intervalMs": {
+            "p50": 16.7,
+            "p95": 19.2,
+            "p99": 20.8,
+            "max": 22.5
+          },
+          "stallsOver50ms": 0,
+          "stallsOver100ms": 0,
+          "stallsDuringTileLoading": 0,
+          "framesDuringTileLoading": 229,
+          "peakPendingTiles": 217,
+          "memory": [
+            {
+              "timeMs": 14386,
+              "usedHeapMiB": 421.7,
+              "buildingTilesMiB": 17.1,
+              "primitives": 80,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 15397,
+              "usedHeapMiB": 440.4,
+              "buildingTilesMiB": 17.1,
+              "primitives": 85,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 16398,
+              "usedHeapMiB": 455.7,
+              "buildingTilesMiB": 17.1,
+              "primitives": 98,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 17412,
+              "usedHeapMiB": 452.1,
+              "buildingTilesMiB": 17.1,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 18197,
+              "usedHeapMiB": 468.9,
+              "buildingTilesMiB": 17.1,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            }
+          ],
+          "pose": [
+            6.628822940402269,
+            46.51094906196158,
+            410.880904015154,
+            151.30046514992335,
+            -3.151267873219524
+          ],
+          "sky": {
+            "day": 0,
+            "rain": 0,
+            "cloud": 0.38999999999976276,
+            "wet": 0
+          },
+          "following": null
+        },
+        {
+          "name": "street-rain-fixture",
+          "elapsedMs": 4213,
+          "frames": 253,
+          "fps": 60.06,
+          "intervalMs": {
+            "p50": 16.7,
+            "p95": 19,
+            "p99": 21,
+            "max": 22.7
+          },
+          "stallsOver50ms": 0,
+          "stallsOver100ms": 0,
+          "stallsDuringTileLoading": 0,
+          "framesDuringTileLoading": 253,
+          "peakPendingTiles": 203,
+          "memory": [
+            {
+              "timeMs": 20091,
+              "usedHeapMiB": 517.5,
+              "buildingTilesMiB": 17.1,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 21101,
+              "usedHeapMiB": 545.8,
+              "buildingTilesMiB": 17.1,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 22104,
+              "usedHeapMiB": 585.9,
+              "buildingTilesMiB": 17.1,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 23121,
+              "usedHeapMiB": 636.8,
+              "buildingTilesMiB": 17.1,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 24121,
+              "usedHeapMiB": 651.8,
+              "buildingTilesMiB": 17.1,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            },
+            {
+              "timeMs": 24304,
+              "usedHeapMiB": 648.1,
+              "buildingTilesMiB": 18,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 6
+            }
+          ],
+          "pose": [
+            6.628822940402269,
+            46.51094906196158,
+            410.880904015154,
+            156.6335149150148,
+            -3.151267873219524
+          ],
+          "sky": {
+            "day": 1,
+            "rain": 0.9999819083490573,
+            "cloud": 0.9299902305084911,
+            "wet": 0.9810603442887645
+          },
+          "following": null
+        },
+        {
+          "name": "bus-chase",
+          "elapsedMs": 5418,
+          "frames": 323,
+          "fps": 59.62,
+          "intervalMs": {
+            "p50": 16.6,
+            "p95": 19.3,
+            "p99": 22.8,
+            "max": 32.3
+          },
+          "stallsOver50ms": 0,
+          "stallsOver100ms": 0,
+          "stallsDuringTileLoading": 0,
+          "framesDuringTileLoading": 263,
+          "peakPendingTiles": 28,
+          "memory": [
+            {
+              "timeMs": 29719,
+              "usedHeapMiB": 372.3,
+              "buildingTilesMiB": 20.9,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 30719,
+              "usedHeapMiB": 378.4,
+              "buildingTilesMiB": 20.9,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 31734,
+              "usedHeapMiB": 405.1,
+              "buildingTilesMiB": 20.9,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 32735,
+              "usedHeapMiB": 405.3,
+              "buildingTilesMiB": 20.9,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 33740,
+              "usedHeapMiB": 306.7,
+              "buildingTilesMiB": 20.9,
+              "primitives": 101,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 34750,
+              "usedHeapMiB": 330.9,
+              "buildingTilesMiB": 20.9,
+              "primitives": 103,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 35137,
+              "usedHeapMiB": 324.6,
+              "buildingTilesMiB": 20.9,
+              "primitives": 103,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            }
+          ],
+          "pose": [
+            6.628032904836417,
+            46.50966501212194,
+            401.049570563583,
+            195.18314445653442,
+            -9.787500033062427
+          ],
+          "sky": {
+            "day": 0,
+            "rain": 3.4857675872942408e-9,
+            "cloud": 0.3900000018823145,
+            "wet": 0.756809071038102
+          },
+          "following": {
+            "ref": "2",
+            "model": "h19",
+            "lens": "chase"
+          }
+        },
+        {
+          "name": "train-chase",
+          "elapsedMs": 5404,
+          "frames": 302,
+          "fps": 55.88,
+          "intervalMs": {
+            "p50": 16.8,
+            "p95": 20.3,
+            "p99": 27.1,
+            "max": 57.2
+          },
+          "stallsOver50ms": 1,
+          "stallsOver100ms": 0,
+          "stallsDuringTileLoading": 1,
+          "framesDuringTileLoading": 297,
+          "peakPendingTiles": 363,
+          "memory": [
+            {
+              "timeMs": 43648,
+              "usedHeapMiB": 912.3,
+              "buildingTilesMiB": 32.1,
+              "primitives": 119,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 44663,
+              "usedHeapMiB": 444,
+              "buildingTilesMiB": 53.6,
+              "primitives": 119,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 45665,
+              "usedHeapMiB": 485.2,
+              "buildingTilesMiB": 53.8,
+              "primitives": 119,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 46667,
+              "usedHeapMiB": 522.7,
+              "buildingTilesMiB": 53.8,
+              "primitives": 119,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 47683,
+              "usedHeapMiB": 513.3,
+              "buildingTilesMiB": 53.8,
+              "primitives": 119,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 48699,
+              "usedHeapMiB": 523,
+              "buildingTilesMiB": 53.8,
+              "primitives": 119,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 49052,
+              "usedHeapMiB": 545.3,
+              "buildingTilesMiB": 53.8,
+              "primitives": 119,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            }
+          ],
+          "pose": [
+            6.626968658831997,
+            46.51704036824879,
+            451.2668979756726,
+            290.39523745733896,
+            -2.4416551374955118
+          ],
+          "sky": {
+            "day": 0,
+            "rain": 5.0201725092199616e-20,
+            "cloud": 0.39000000000000024,
+            "wet": 0.5424458027729427
+          },
+          "following": {
+            "ref": "IC5",
+            "model": "icn",
+            "lens": "chase"
+          }
+        }
+      ],
+      "tileRequests": 11295,
+      "tileErrors": 0,
+      "tileCancellations": 0,
+      "context": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "rtx4070": true,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "canvas": [
+          1440,
+          900
+        ],
+        "pixelRatio": 1
+      },
+      "beforeCycles": {
+        "timeMs": 26291,
+        "usedHeapMiB": 353.1,
+        "buildingTilesMiB": 20.9,
+        "primitives": 101,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "beforeCollected": {
+        "timeMs": 26530,
+        "usedHeapMiB": 290.1,
+        "buildingTilesMiB": 20.9,
+        "primitives": 101,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "afterCycles": {
+        "timeMs": 90802,
+        "usedHeapMiB": 366.2,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "afterCollected": {
+        "timeMs": 90958,
+        "usedHeapMiB": 366.4,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "deltaAcrossCycles": {
+        "usedHeapMiB": 13.1,
+        "buildingTilesMiB": 43.7,
+        "preUpdateListeners": 0,
+        "postRenderListeners": 0,
+        "primitives": 18
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mobileEmulation": true,
+      "metrics": [
+        {
+          "name": "opening",
+          "elapsedMs": 3304,
+          "frames": 198,
+          "fps": 59.92,
+          "intervalMs": {
+            "p50": 16.6,
+            "p95": 17.5,
+            "p99": 21.4,
+            "max": 22.9
+          },
+          "stallsOver50ms": 0,
+          "stallsOver100ms": 0,
+          "stallsDuringTileLoading": 0,
+          "framesDuringTileLoading": 0,
+          "peakPendingTiles": 0,
+          "memory": [
+            {
+              "timeMs": 3511,
+              "usedHeapMiB": 292.8,
+              "buildingTilesMiB": 3.4,
+              "primitives": 50,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 4527,
+              "usedHeapMiB": 296.8,
+              "buildingTilesMiB": 3.4,
+              "primitives": 50,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 5544,
+              "usedHeapMiB": 297.3,
+              "buildingTilesMiB": 3.4,
+              "primitives": 50,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 6560,
+              "usedHeapMiB": 297.8,
+              "buildingTilesMiB": 3.4,
+              "primitives": 50,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 6816,
+              "usedHeapMiB": 285,
+              "buildingTilesMiB": 3.4,
+              "primitives": 50,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            }
+          ],
+          "pose": [
+            6.628819999999999,
+            46.51095000000001,
+            434.9999999990538,
+            200,
+            -13.999999999999982
+          ],
+          "sky": {
+            "day": 0,
+            "rain": 0,
+            "cloud": 0.3899978027920834,
+            "wet": 0
+          },
+          "following": null
+        },
+        {
+          "name": "bus-chase",
+          "elapsedMs": 3701,
+          "frames": 222,
+          "fps": 59.99,
+          "intervalMs": {
+            "p50": 16.7,
+            "p95": 17.9,
+            "p99": 18.8,
+            "max": 19.5
+          },
+          "stallsOver50ms": 0,
+          "stallsOver100ms": 0,
+          "stallsDuringTileLoading": 0,
+          "framesDuringTileLoading": 77,
+          "peakPendingTiles": 7,
+          "memory": [
+            {
+              "timeMs": 9695,
+              "usedHeapMiB": 329,
+              "buildingTilesMiB": 3.4,
+              "primitives": 53,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 10711,
+              "usedHeapMiB": 308.8,
+              "buildingTilesMiB": 3.4,
+              "primitives": 53,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 11728,
+              "usedHeapMiB": 310.9,
+              "buildingTilesMiB": 3.4,
+              "primitives": 53,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 12744,
+              "usedHeapMiB": 316.7,
+              "buildingTilesMiB": 3.4,
+              "primitives": 53,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            },
+            {
+              "timeMs": 13396,
+              "usedHeapMiB": 324.3,
+              "buildingTilesMiB": 3.4,
+              "primitives": 53,
+              "postRenderListeners": 4,
+              "preUpdateListeners": 5
+            }
+          ],
+          "pose": [
+            6.6278994000413585,
+            46.509370937140076,
+            398.0879700505629,
+            198.85718240876716,
+            -10.953931334283322
+          ],
+          "sky": {
+            "day": 0,
+            "rain": 0,
+            "cloud": 0.38999999998432267,
+            "wet": 0
+          },
+          "following": {
+            "ref": "2",
+            "model": "h19",
+            "lens": "chase"
+          }
+        }
+      ],
+      "tileRequests": 255,
+      "tileErrors": 0,
+      "tileCancellations": 0,
+      "context": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "rtx4070": true,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "canvas": [
+          390,
+          844
+        ],
+        "pixelRatio": 1
+      }
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "kind": "bus",
+      "memory": {
+        "timeMs": 40710,
+        "usedHeapMiB": 633.4,
+        "buildingTilesMiB": 22.4,
+        "primitives": 103,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 2,
+      "kind": "train",
+      "memory": {
+        "timeMs": 51599,
+        "usedHeapMiB": 554.9,
+        "buildingTilesMiB": 59.9,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "afterCollection": {
+        "timeMs": 51793,
+        "usedHeapMiB": 363.7,
+        "buildingTilesMiB": 59.9,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 3,
+      "kind": "bus",
+      "memory": {
+        "timeMs": 56603,
+        "usedHeapMiB": 467.4,
+        "buildingTilesMiB": 61.4,
+        "primitives": 108,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 4,
+      "kind": "train",
+      "memory": {
+        "timeMs": 61379,
+        "usedHeapMiB": 822.7,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "afterCollection": {
+        "timeMs": 61630,
+        "usedHeapMiB": 364.7,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 5,
+      "kind": "bus",
+      "memory": {
+        "timeMs": 66410,
+        "usedHeapMiB": 435.6,
+        "buildingTilesMiB": 64.6,
+        "primitives": 108,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 6,
+      "kind": "train",
+      "memory": {
+        "timeMs": 71201,
+        "usedHeapMiB": 451.2,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "afterCollection": {
+        "timeMs": 71384,
+        "usedHeapMiB": 365.3,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 7,
+      "kind": "bus",
+      "memory": {
+        "timeMs": 76203,
+        "usedHeapMiB": 457.7,
+        "buildingTilesMiB": 64.6,
+        "primitives": 108,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 8,
+      "kind": "train",
+      "memory": {
+        "timeMs": 80938,
+        "usedHeapMiB": 390.5,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "afterCollection": {
+        "timeMs": 81092,
+        "usedHeapMiB": 366.4,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 9,
+      "kind": "bus",
+      "memory": {
+        "timeMs": 85865,
+        "usedHeapMiB": 465.6,
+        "buildingTilesMiB": 64.6,
+        "primitives": 108,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    },
+    {
+      "cycle": 10,
+      "kind": "train",
+      "memory": {
+        "timeMs": 90586,
+        "usedHeapMiB": 623.6,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      },
+      "afterCollection": {
+        "timeMs": 90796,
+        "usedHeapMiB": 366.3,
+        "buildingTilesMiB": 64.6,
+        "primitives": 119,
+        "postRenderListeners": 4,
+        "preUpdateListeners": 5
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.108"
+}

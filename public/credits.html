@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/cross.svg">
+  <title>Sources et crédits · Lausanne Live</title>
+  <script>
+    const language = new URLSearchParams(location.search).get('lang')
+    const current = ['fr','en','de'].includes(language) ? language : 'fr'
+    document.documentElement.lang = current
+    document.title = { fr: 'Sources et crédits', en: 'Sources and credits', de: 'Quellen und Bildnachweise' }[current] + ' · Lausanne Live'
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('a[href="/"]').forEach(a => a.href = '/?lang=' + current)
+      document.querySelector('a[hreflang="' + current + '"]').setAttribute('aria-current','page')
+    })
+  </script>
+  <style>
+    *{box-sizing:border-box}
+    html[lang="fr"] [lang]:not([lang="fr"]),html[lang="en"] [lang]:not([lang="en"]),html[lang="de"] [lang]:not([lang="de"]){display:none}
+    nav a[aria-current]{color:#b71d27;text-decoration:underline}
+    header,nav{flex-wrap:wrap}
+    body{margin:0;background:white;color:#172330;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+    header,main,footer{width:min(980px,90%);margin:auto}
+    header,footer,nav,.brand{display:flex;align-items:center;gap:1rem}
+    header,footer{justify-content:space-between;padding:1.25rem 0}
+    header{border-bottom:1px solid #d7dce0}
+    a{color:#154c6e;text-decoration-thickness:1px;text-decoration-color:#99afbd;text-underline-offset:3px}
+    a:hover,a:focus-visible{color:#b71d27;text-decoration-color:currentColor}
+    a:focus-visible{outline:2px solid #205e88;outline-offset:5px}
+    .brand,nav a,footer>a{font-weight:650;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:inherit}
+    .brand{font-size:1.14rem;letter-spacing:-.045em;gap:.54rem}
+    nav a{font-size:.94rem}
+    nav a:last-child{padding-left:1rem;border-left:1px solid #d7dce0}
+    h1,h2,p{margin:0}
+    h1{font-size:clamp(2.25rem,6vw,4.5rem);letter-spacing:-.065em;line-height:1.04;margin-bottom:1.4rem;text-wrap:balance}
+    h2{font-size:1.28rem;line-height:1.23;letter-spacing:-.04em}
+    .intro{padding:clamp(2.6rem,7vw,5rem) 0 2.75rem}
+    .intro p{font-size:1.08rem;max-width:66ch}
+    p{color:#415464;overflow-wrap:anywhere}
+    p+p{margin-top:.8rem}
+    strong{color:#172330;font-weight:650}
+    main{counter-reset:source}
+    section{display:grid;grid-template-columns:2.5rem 25% 1fr;gap:1.3rem;border-top:1px solid #d7dce0;padding:1.9rem 0 2.2rem}
+    section::before{counter-increment:source;content:counter(source,decimal-leading-zero);color:#bd1927;font-size:.87rem;font-weight:700;line-height:1.8}
+    footer{border-top:1px solid #d7dce0;color:#546477;font-size:.91rem;padding-bottom:2rem}
+    @media(max-width:700px){
+      header,main,footer{width:calc(100% - 2.5rem)}
+      header,nav{gap:.65rem}
+      nav a:last-child{padding-left:.65rem}
+      .brand{font-size:1rem;gap:.35rem}
+      nav a{font-size:.87rem}
+      section{grid-template-columns:1.6rem 1fr;gap:1rem;padding:1.5rem 0}
+      section>div{grid-column:1/-1}
+      .intro{padding:2.3rem 0}
+    }
+    @media(max-width:365px){header{flex-wrap:wrap}nav{flex-grow:1;justify-content:space-between}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand"><img src="/cross.svg" alt="" width="24" height="24">Lausanne Live</a>
+    <nav>
+      <a href="/">←&nbsp; <span lang="fr">Carte</span><span lang="en">Map</span><span lang="de">Karte</span></a>
+      <a href="?lang=fr" hreflang="fr" aria-label="Français">FR</a>
+      <a href="?lang=en" hreflang="en" aria-label="English">EN</a>
+      <a href="?lang=de" hreflang="de" aria-label="Deutsch">DE</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1><span lang="fr">Sources et crédits</span><span lang="en">Sources and credits</span><span lang="de">Quellen und Bildnachweise</span></h1>
+      <p lang="fr">Lausanne Live affiche les heures locales de Lausanne, y compris les changements d’heure. Le panneau Sources indique la fraîcheur de chaque flux régional. Les relevés cartographiques et les prévisions ne comptent pas comme sources en direct.</p>
+      <p lang="en">Lausanne Live shows local time in Lausanne, including daylight saving changes. Open Sources on the map to check the age of regional feeds. Surveys and forecasts do not count as live sources.</p>
+        <p lang="de">Lausanne Live zeigt die Ortszeit von Lausanne mit Sommer- und Winterzeit. Unter «Quellen» sehen Sie, wie aktuell die regionalen Daten sind. Vermessungsdaten und Modellprognosen zählen nicht als Live-Quellen.</p>
+    </div>
+    <section>
+      <h2><span lang="fr">La ville en 3D</span><span lang="en">The city in 3D</span><span lang="de">Die Stadt in 3D</span></h2>
+      <div>
+        <p><strong>©swisstopo</strong> · <a href="https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices">Open Government Data</a></p>
+        <p lang="fr">La carte associe le <a href="https://docs.geo.admin.ch/visualize-data/terrain-service.html">relief fédéral</a>, les bâtiments <a href="https://docs.geo.admin.ch/visualize-data/3d-tiles.html">swissBUILDINGS3D</a> et les orthophotos SWISSIMAGE. Lausanne Live adapte les couleurs du sol, des façades et des toits à l’éclairage choisi.</p>
+        <p lang="en">The map combines <a href="https://docs.geo.admin.ch/visualize-data/terrain-service.html">federal terrain</a>, <a href="https://docs.geo.admin.ch/visualize-data/3d-tiles.html">swissBUILDINGS3D</a> and SWISSIMAGE aerial imagery. Lausanne Live styles the ground, walls and roofs for the selected lighting.</p>
+        <p lang="de">Die Karte kombiniert das <a href="https://docs.geo.admin.ch/visualize-data/terrain-service.html">Geländemodell des Bundes</a>, <a href="https://docs.geo.admin.ch/visualize-data/3d-tiles.html">swissBUILDINGS3D</a> und Luftbilder von SWISSIMAGE. Die gewählte Beleuchtung beeinflusst die Darstellung von Boden, Fassaden und Dächern.</p>
+        <p lang="fr">Les façades et les aménagements de rue sont des reconstitutions. Les véhicules privés sont simulés. Les trajets simulés ne correspondent pas à des départs en direct.</p>
+        <p lang="en">Façade and street details are reconstructions. Private vehicles are simulated. Simulated rides do not represent live departures.</p>
+        <p lang="de">Fassaden- und Strassendetails sind Rekonstruktionen. Private Fahrzeuge sind simuliert. Simulierte Fahrten entsprechen keinen aktuellen Abfahrten.</p>
+        <p lang="fr">Lausanne Live estime les couronnes d’arbres à partir du relevé LiDAR <a href="https://www.swisstopo.admin.ch/fr/modele-altimetrique-swisssurface3d">swissSURFACE3D</a> de 2025. Les <a href="/forest/index.json">26 tuiles régionales</a> contiennent 57 377 segments de canopée. La méthode peut regrouper plusieurs arbres ou diviser une grande couronne.</p>
+        <p lang="en">Lausanne Live estimates tree crowns from the 2025 <a href="https://www.swisstopo.admin.ch/fr/modele-altimetrique-swisssurface3d">swissSURFACE3D</a> LiDAR survey. The <a href="/forest/index.json">26 regional tiles</a> contain 57,377 canopy segments. The method can group several trees or split a large crown.</p>
+        <p lang="de">Lausanne Live schätzt die Baumkronen aus der LiDAR-Vermessung <a href="https://www.swisstopo.admin.ch/fr/modele-altimetrique-swisssurface3d">swissSURFACE3D</a> von 2025. Die <a href="/forest/index.json">26 regionalen Kacheln</a> enthalten 57’377 Kronensegmente. Das Verfahren kann mehrere Bäume zusammenfassen oder grosse Kronen aufteilen.</p>
+      </div>
+    </section>
+    <section>
+      <h2><span lang="fr">Transports publics</span><span lang="en">Public transport</span><span lang="de">Öffentlicher Verkehr</span></h2>
+      <div>
+        <p><a href="https://opentransportdata.swiss/fr/terms-of-use/">opentransportdata.swiss</a> · SKI · <a href="https://transport.opendata.ch/docs.html">Opendata.ch</a></p>
+        <p lang="fr">Les horaires et prévisions des CFF, du LEB, des tl et de la CGN alimentent les tableaux de départ. L’âge indique l’heure de réponse du serveur ou celle du flux GTFS-RT. Les positions sont interpolées entre arrêts. Le mode « Horaire théorique » utilise uniquement les horaires publiés. La position réelle des bateaux reste inconnue.</p>
+        <p lang="en">Timetables and predictions for SBB, LEB, tl and CGN power the departure boards. Data age refers to the server response or GTFS-RT feed time. Positions are interpolated between stops. Schedule mode uses published times alone. Actual vessel locations remain unknown.</p>
+        <p lang="de">Die Abfahrtstafeln verwenden Fahrpläne und Prognosen von SBB, LEB, tl und CGN. Die Zeitangabe bezieht sich auf die Serverantwort oder den GTFS-RT-Datenstrom. Die Karte interpoliert Positionen zwischen Haltestellen. Im Fahrplanmodus gelten nur publizierte Zeiten. Die tatsächlichen Schiffspositionen sind unbekannt.</p>
+        <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://download.bbbike.org/osm/bbbike/Lausanne/">BBBike Lausanne</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+        <p><a href="/api/routes" download="lausanne-routes.json"><span lang="fr">Télécharger les tracés dérivés</span><span lang="en">Download derived route geometry</span><span lang="de">Abgeleitete Streckenverläufe herunterladen</span> (JSON)</a></p>
+        <p><a href="/roads.json" download><span lang="fr">Routes · éclairage de nuit</span><span lang="en">Roads · night lighting</span><span lang="de">Strassen · Nachtbeleuchtung</span> (ODbL, JSON)</a></p>
+        <p><a href="/leman.json" download><span lang="fr">Contour du Léman</span><span lang="en">Lake Geneva shoreline</span><span lang="de">Uferlinie des Genfersees</span> (ODbL, JSON)</a></p>
+        <p><a href="/ports.json" download><span lang="fr">Bassins d’Ouchy</span><span lang="en">Ouchy basins</span><span lang="de">Hafenbecken von Ouchy</span> (ODbL, JSON)</a></p>
+      </div>
+    </section>
+    <section>
+      <h2><span lang="fr">Avions</span><span lang="en">Aircraft</span><span lang="de">Flugzeuge</span></h2>
+      <div>
+        <p><a href="https://www.adsb.lol/docs/open-data/api">adsb.lol</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+        <p lang="fr">La carte filtre les relevés ADS-B dans un rayon de 20 milles nautiques et remplace les identifiants par des codes temporaires. L’altitude géométrique est en mètres au-dessus de l’ellipsoïde WGS84. Chaque relevé tient compte de l’âge du dernier signal de position. Les avions disparaissent entre deux relevés trop espacés.</p>
+        <p lang="en">The map filters ADS-B reports within 20 nautical miles and replaces identifiers with temporary codes. Geometric height is in metres above the WGS84 ellipsoid. Each timestamp accounts for the age of the last position report. Aircraft disappear during long gaps between observations.</p>
+        <p lang="de">Die Karte filtert ADS-B-Meldungen im Umkreis von 20 Seemeilen und ersetzt Kennungen durch vorübergehende Codes. Die geometrische Höhe bezieht sich auf das WGS84-Ellipsoid und ist in Metern angegeben. Die Zeitstempel berücksichtigen das Alter der letzten Positionsmeldung. Bei längeren Unterbrechungen blendet die Karte die Flugzeuge aus.</p>
+      </div>
+    </section>
+    <section>
+      <h2><span lang="fr">Météo</span><span lang="en">Weather</span><span lang="de">Wetter</span></h2>
+      <div>
+        <p><strong lang="fr">Source: MétéoSuisse</strong><strong lang="en">Source: MeteoSwiss</strong><strong lang="de">Quelle MeteoSchweiz</strong> · <a href="https://opendatadocs.meteoswiss.ch/general/terms-of-use"><span lang="fr">Conditions</span><span lang="en">Terms</span><span lang="de">Nutzungsbedingungen</span></a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        <p lang="fr">La station <a href="https://opendatadocs.meteoswiss.ch/a-data-groundbased/a1-automatic-weather-stations">SwissMetNet de Pully</a> mesure les conditions locales. Lausanne Live reprojette et colore le <a href="https://opendatadocs.meteoswiss.ch/d-radar-data/d1-precipitation-radar-products">radar PRECIP</a> en mm/h à l’heure de chaque image. La couche des nuages bas interpole des <a href="https://opendatadocs.meteoswiss.ch/e-forecast-data/e4-local-forecast-data">prévisions locales</a>.</p>
+        <p lang="en">The <a href="https://opendatadocs.meteoswiss.ch/a-data-groundbased/a1-automatic-weather-stations">Pully SwissMetNet station</a> measures local conditions. Lausanne Live reprojects and colours <a href="https://opendatadocs.meteoswiss.ch/d-radar-data/d1-precipitation-radar-products">PRECIP radar</a> in mm/h at each frame’s timestamp. The low cloud layer interpolates <a href="https://opendatadocs.meteoswiss.ch/e-forecast-data/e4-local-forecast-data">local forecasts</a>.</p>
+        <p lang="de">Die <a href="https://opendatadocs.meteoswiss.ch/a-data-groundbased/a1-automatic-weather-stations">SwissMetNet-Station in Pully</a> misst das lokale Wetter. Lausanne Live projiziert und färbt die Bilder des <a href="https://opendatadocs.meteoswiss.ch/d-radar-data/d1-precipitation-radar-products">PRECIP-Radars</a> in mm/h für den jeweiligen Messzeitpunkt. Die Angaben zur tiefen Bewölkung beruhen auf <a href="https://opendatadocs.meteoswiss.ch/e-forecast-data/e4-local-forecast-data">lokalen Prognosen</a>.</p>
+      </div>
+    </section>
+    <section>
+      <h2><span lang="fr">Lac Léman</span><span lang="en">Lake Geneva</span><span lang="de">Genfersee</span></h2>
+      <div>
+        <p lang="fr">L’<a href="https://data.bafu.admin.ch/en/dataproduct-water-observations">Office fédéral de l’environnement (OFEV)</a> mesure le niveau régional du lac à <a href="https://www.hydrodaten.admin.ch/fr/seen-und-fluesse/stationen-und-daten/2027">St-Prex, station 2027</a>. La variation sur 24 h peut utiliser une moyenne sur dix minutes pour la valeur de référence. Les relevés sont provisoires.</p>
+        <p lang="en">The <a href="https://data.bafu.admin.ch/en/dataproduct-water-observations">Federal Office for the Environment (FOEN)</a> measures regional water level at <a href="https://www.hydrodaten.admin.ch/fr/seen-und-fluesse/stationen-und-daten/2027">St-Prex, station 2027</a>. The 24-hour change may use a ten-minute average for the earlier value. Readings are provisional.</p>
+        <p lang="de">Das <a href="https://data.bafu.admin.ch/en/dataproduct-water-observations">Bundesamt für Umwelt (BAFU)</a> misst den regionalen Wasserstand in <a href="https://www.hydrodaten.admin.ch/fr/seen-und-fluesse/stationen-und-daten/2027">St-Prex, Station 2027</a>. Die Änderung über 24 Stunden kann auf einem Zehnminutenmittel des früheren Werts beruhen. Die Messwerte sind provisorisch.</p>
+        <p>Bouffard et al. (2022), <a href="https://github.com/LeXPLORE-Platform/thermister-chain#data">LéXPLORE Temperature Chain</a> · <a href="https://www.datalakes-eawag.ch/">Datalakes</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        <p lang="fr">La température de l’eau est arrondie. Elle correspond au capteur le moins profond de la plateforme au large de Pully.</p>
+        <p lang="en">The rounded water temperature comes from the shallowest sensor on the platform off Pully.</p>
+        <p lang="de">Die gerundete Wassertemperatur stammt vom obersten Sensor der Plattform vor Pully.</p>
+      </div>
+    </section>
+    <section>
+      <h2><span lang="fr">Vélos partagés</span><span lang="en">Bike sharing</span><span lang="de">Veloverleih</span></h2>
+      <div>
+        <p><a href="https://stables.donkey.bike/api/public/gbfs/3.0/epfl_lausanne/gbfs.json">Donkey Republic · EPFL</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
+        <p lang="fr">Le réseau de l’EPFL est distinct du réseau Lime. La carte vérifie la présence de Lime dans le répertoire <a href="https://data.opentransportdata.swiss/en/dataset/sharedmobility">Shared Mobility</a> de l’Office fédéral de l’énergie via opentransportdata.swiss. Chaque station indique l’heure de son dernier signalement ou, à défaut, celle de la publication du flux. Une valeur inconnue reste vide.</p>
+        <p lang="en">The EPFL network is separate from Lime. The map checks for Lime in the Swiss Federal Office of Energy’s <a href="https://data.opentransportdata.swiss/en/dataset/sharedmobility">Shared Mobility</a> directory via opentransportdata.swiss. Timestamps refer to the last station report or, when missing, feed publication. Unknown counts remain blank.</p>
+        <p lang="de">Das Netz der EPFL ist von Lime unabhängig. Die Karte prüft den Eintrag von Lime im Verzeichnis <a href="https://data.opentransportdata.swiss/en/dataset/sharedmobility">Shared Mobility</a> des Bundesamts für Energie über opentransportdata.swiss. Die Zeitangabe entspricht der letzten Stationsmeldung oder ersatzweise der Veröffentlichung des Datenstroms. Unbekannte Werte bleiben leer.</p>
+      </div>
+    </section>
+    <section>
+      <h2><span lang="fr">Trafic routier</span><span lang="en">Road traffic</span><span lang="de">Strassenverkehr</span></h2>
+      <div>
+        <p>© TomTom · <a href="https://docs.tomtom.com/traffic-api/documentation/tomtom-maps/v1/traffic-flow/flow-segment-data">Flow Segment Data</a></p>
+        <p lang="fr">La couche optionnelle nécessite une licence de diffusion. Les couleurs comparent la vitesse actuelle à la vitesse en circulation fluide sur les seuls tronçons couverts. L’heure correspond à la récupération des données.</p>
+        <p lang="en">This optional layer requires a display licence. Colours compare current and free-flow speeds on covered segments only. The timestamp indicates when the data was retrieved.</p>
+        <p lang="de">Diese optionale Ebene setzt eine Anzeigelizenz voraus. Die Farben vergleichen die aktuelle Geschwindigkeit mit der bei freiem Verkehr auf den erfassten Abschnitten. Die Zeitangabe bezieht sich auf den Datenabruf.</p>
+      </div>
+    </section>
+
+  </main>
+  <footer>
+    <p><a href="https://cesium.com/platform/cesiumjs/">CesiumJS</a> · <a href="https://react.dev/">React</a> · <a href="https://lucide.dev/license">Lucide</a> · <a href="https://rsms.me/inter/">Inter</a></p>
+    <a href="/">←&nbsp; <span lang="fr">Carte</span><span lang="en">Map</span><span lang="de">Karte</span></a>
+  </footer>
+</body>
+</html>
+
+

@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-13T18:26:53.462064+00:00",
+  "method": "10 sequential loopback GET requests per route, warm server, milliseconds to read the response body. No renderer measurement.",
+  "feed": "20261210",
+  "positions": "off",
+  "counts": {
+    "bus scheduled": 242,
+    "bus estimated": 34,
+    "train estimated": 11,
+    "metro scheduled": 41,
+    "metro estimated": 6,
+    "train scheduled": 22
+  },
+  "departures": {
+    "medianMs": 64.8,
+    "maxMs": 105.7,
+    "bytes": 589652
+  },
+  "journey": {
+    "medianMs": 15.649999999999999,
+    "maxMs": 30.7,
+    "bytes": 21436
+  }
+}

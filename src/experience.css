@@ -1,0 +1,360 @@
+.experience {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  z-index: 4;
+}
+.experience svg {
+  width: 18px;
+  height: 18px;
+}
+.modes,
+.tripstrip {
+  background: linear-gradient(120deg, #1f3351ed, #101e36f5);
+  border: 1px solid #ffffff55;
+  color: white;
+  border-radius: 28px;
+  box-shadow: 0 8px 32px #00132a55;
+  backdrop-filter: blur(18px);
+}
+.modes,
+.journeys,
+.lenses,
+.routeTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.modes {
+  padding: 6px;
+}
+.modes button,
+.journeys button,
+.lenses button,
+.layerToggle {
+  font-size: 14px;
+  font-weight: 620;
+  padding: 0 20px;
+  height: 42px;
+  border-radius: 28px;
+}
+.modes button[aria-pressed='true'],
+.lenses button[aria-pressed='true'],
+.board,
+.journeys button {
+  background: white;
+  color: #18263c;
+}
+.journeys button {
+  box-shadow: var(--shadow);
+  padding: 0 16px;
+}
+.journeys button:first-child {
+  background: #1764db;
+  color: white;
+}
+.experience button:hover,
+.layerToggle:hover {
+  background: #e1edff;
+  color: #192840;
+}
+.layerToggle,
+.rideList {
+  position: absolute;
+  top: 94px;
+  left: var(--gap);
+  z-index: 4;
+}
+.rideList {
+  left: 114px;
+  top: 152px;
+  padding: 8px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.rideList button {
+  height: 37px;
+  justify-content: flex-start;
+  padding: 0 8px;
+  gap: 9px;
+}
+.rideList b,
+.routeTitle b {
+  color: white;
+  border-radius: 8px;
+  background: #286bdd;
+  min-width: 36px;
+  text-align: center;
+  padding: 4px;
+}
+.rideList svg {
+  margin-left: auto;
+}
+.rideList button:hover {
+  background: #e1edff;
+}
+.trafficSwitch {
+  position: absolute;
+  left: 9px;
+  bottom: 34px;
+  color: white;
+  background: #10223bc9;
+  padding: 6px 10px;
+  border-radius: 15px;
+  font-size: 11px;
+}
+.trafficSwitch i {
+  width: 7px;
+  height: 7px;
+  background: #989fa7;
+  border-radius: 50%;
+}
+.trafficSwitch[aria-pressed='true'] i {
+  background: #52d49b;
+}
+.tripstrip {
+  padding: 16px 22px;
+  min-width: 450px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.routeTitle {
+  width: 100%;
+  font-size: 19px;
+  gap: 16px;
+}
+.routeTitle span {
+  font-size: 13px;
+  color: #d8e0f2;
+  border-left: 1px solid #fff6;
+  padding-left: 16px;
+  margin-left: auto;
+}
+.tripstrip small,
+.call {
+  font-size: 13px;
+  color: #d2def0;
+}
+.lenses {
+  width: 100%;
+}
+.lenses button {
+  flex: 1;
+  border: 1px solid #ffffff66;
+  min-width: 90px;
+}
+.lang {
+  border: none;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.app:not(.layers):not(.panel-open) .rail,
+.app:not(.map) .legend,
+.app:not(.map) .dock,
+.app:not(.map) .fallback,
+.riding :is(.rail, .map-tools, .mobile-extra, .search, .live, .panel, .legend, .dock),
+.panel-open .experience {
+  display: none;
+}
+.riding .utilities button {
+  pointer-events: none;
+}
+.map .experience {
+  bottom: 106px;
+}
+.map .trafficSwitch {
+  bottom: 58px;
+}
+.rail {
+  top: 152px;
+  transform: none;
+  max-height: calc(100vh - 215px);
+  overflow: auto;
+}
+.app:not(.map) .map-tools > div:nth-child(2) button:nth-child(3) {
+  display: none;
+}
+.map-tools .tool {
+  height: 39px;
+}
+@media (max-width: 850px) {
+  .tripstrip {
+    min-width: 0;
+    width: min(96vw, 468px);
+    padding: 13px;
+  }
+  .experience {
+    bottom: 42px;
+    width: 100%;
+  }
+  .modes button,
+  .lenses button,
+  .journeys button {
+    font-size: 12px;
+    padding: 0 10px;
+    min-width: 0;
+  }
+  .journeys {
+    gap: 4px;
+  }
+  .journeys button {
+    flex-direction: column;
+    height: 57px;
+    gap: 3px;
+    font-size: 11px;
+    padding: 0 8px;
+    border-radius: 16px;
+  }
+  .modes {
+    gap: 1px;
+    padding: 4px;
+  }
+  .trafficSwitch,
+  .map .trafficSwitch {
+    top: 70px;
+    bottom: auto;
+    right: 10px;
+    left: auto;
+  }
+  .layerToggle {
+    top: 66px;
+    font-size: 12px;
+    height: 34px;
+    padding: 0 13px;
+  }
+  .lang {
+    width: 81px !important;
+    font-size: 12px;
+    padding: 0 3px !important;
+  }
+  .rideList {
+    left: 10px;
+    top: 112px;
+    max-height: 42vh;
+  }
+  .rail {
+    top: auto;
+    bottom: 38px;
+    max-height: none;
+  }
+  .layers .experience {
+    display: none;
+  }
+  .routeTitle {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .routeTitle span {
+    font-size: 11px;
+    padding-left: 8px;
+  }
+  .app .utilities .clock {
+    display: none;
+  }
+  .app .utilities .live {
+    padding: 0 5px;
+  }
+  .riding .utilities .clock {
+    display: flex;
+  }
+  .panel-open .trafficSwitch {
+    display: none;
+  }
+  .map .experience {
+    bottom: 110px;
+  }
+}
+@media (max-width: 460px) {
+  .app .utilities .temperature {
+    padding: 0 5px;
+  }
+  .app .utilities .temperature svg {
+    display: none;
+  }
+  .app .brand .home {
+    font-size: 15px;
+    margin: 0 4px;
+  }
+  .home img {
+    width: 23px;
+    margin-right: 4px;
+  }
+  .journeys svg {
+    width: 16px;
+  }
+  .app .brand .search {
+    padding: 0 5px;
+  }
+  .app .lang {
+    width: 72px !important;
+  }
+}
+.panel-open .trafficSwitch {
+  display: none;
+}
+@media (min-width: 851px) {
+  .app.map .trafficSwitch {
+    bottom: 110px;
+  }
+}
+@media (max-width: 850px) {
+  .app .map-tools,
+  .app .mobile-extra {
+    top: 112px;
+  }
+  .app.map .experience {
+    bottom: 38px;
+  }
+  .app.layers .dock,
+  .app.layers .mobile-extra,
+  .app.layers .map-tools {
+    display: none;
+  }
+  .app.map .dock {
+    bottom: 102px;
+  }
+  .app.map .legend {
+    bottom: 157px;
+  }
+  .app.map .fallback {
+    bottom: 186px;
+  }
+  .app:not(.layers) .rail {
+    display: none;
+  }
+  .app .map-tools {
+    max-height: calc(100dvh - 265px);
+  }
+}
+.tunnelView {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  color: #f6f9ff;
+  background: radial-gradient(ellipse at 50% 42%, #233c62, #071223 70%);
+  padding-bottom: 60px;
+}
+.tunnelView strong {
+  font-size: 20px;
+}
+.tunnelView progress {
+  accent-color: #6dbbff;
+  width: min(400px, 80vw);
+  height: 10px;
+}
+.tunnelView div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}

@@ -1,0 +1,1 @@
+export function conditions(input:{cloudPct:number|null,rainRate:number|null,windMs:number|null,daylight:number}):{cloudFraction:number|null,cloudDriftMs:number,wetTarget:number,rainParticles:number,skyOpacity:number,sunFactor:number,directShadow:number,skyLight:number,headlamps:boolean}

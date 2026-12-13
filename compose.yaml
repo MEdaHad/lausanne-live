@@ -1,0 +1,25 @@
+name: lausanne-live
+services:
+  live:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8090}:8000"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    volumes:
+      - ./data:/app/data:ro
+    environment:
+      SWISS_GTFS_TOKEN: ${SWISS_GTFS_TOKEN:-}
+      SWISS_VEHICLE_POSITIONS_URL: ${SWISS_VEHICLE_POSITIONS_URL:-}
+      SWISS_VEHICLE_POSITIONS_TOKEN: ${SWISS_VEHICLE_POSITIONS_TOKEN:-}
+      GTFS_DB: data/gtfs.sqlite
+      ADSB_LOL_KEY: ${ADSB_LOL_KEY:-}
+      ADSB_LOL_FEEDER: ${ADSB_LOL_FEEDER:-false}
+      TOMTOM_KEY: ${TOMTOM_KEY:-}
+      TOMTOM_DISPLAY_ALLOWED: ${TOMTOM_DISPLAY_ALLOWED:-false}
+      DISABLED_WEBCAMS: ${DISABLED_WEBCAMS:-}

@@ -1,0 +1,23 @@
+{
+  "seen": [
+    {
+      "place": "Ouchy",
+      "seconds": 0.073
+    },
+    {
+      "place": "Gare",
+      "seconds": 11.266
+    },
+    {
+      "place": "Flon",
+      "seconds": 22.357
+    },
+    {
+      "place": "Cathédrale",
+      "seconds": 33.662
+    }
+  ],
+  "seconds": 44.78,
+  "issues": [],
+  "reducedMotion": true
+}

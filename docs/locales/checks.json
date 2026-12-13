@@ -1,0 +1,104 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "lang": "fr",
+    "panels": [
+      "transport",
+      "lake",
+      "weather",
+      "bikes",
+      "traffic",
+      "forest",
+      "sources"
+    ],
+    "credits": true
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "lang": "en",
+    "panels": [
+      "transport",
+      "lake",
+      "weather",
+      "bikes",
+      "traffic",
+      "forest",
+      "sources"
+    ],
+    "credits": true
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "lang": "de",
+    "panels": [
+      "transport",
+      "lake",
+      "weather",
+      "bikes",
+      "traffic",
+      "forest",
+      "sources"
+    ],
+    "credits": true
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "lang": "fr",
+    "panels": [
+      "transport",
+      "lake",
+      "weather",
+      "bikes",
+      "traffic",
+      "forest",
+      "sources"
+    ],
+    "credits": true
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "lang": "en",
+    "panels": [
+      "transport",
+      "lake",
+      "weather",
+      "bikes",
+      "traffic",
+      "forest",
+      "sources"
+    ],
+    "credits": true
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "lang": "de",
+    "panels": [
+      "transport",
+      "lake",
+      "weather",
+      "bikes",
+      "traffic",
+      "forest",
+      "sources"
+    ],
+    "credits": true
+  }
+]

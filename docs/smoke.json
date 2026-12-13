@@ -1,0 +1,152 @@
+{
+  "tested": "2026-12-13T17:23:48.365Z",
+  "browser": "158.0.8127.108",
+  "url": "http://127.0.0.1:8090",
+  "checks": [
+    "Selected a prediction-based vehicle",
+    "Lake, weather, time loop, lighting, sources, tour, 2D and share",
+    "desktop no webcam links or media requests, three languages, bikes, forest, recording",
+    "mobile no webcam links or media requests, three languages, bikes, forest, recording"
+  ],
+  "performance": [
+    {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heights": [
+        372.12945965784013,
+        446.9532689520947,
+        526.1848262591791
+      ],
+      "fps": 59,
+      "viewport": [
+        1440,
+        900
+      ]
+    },
+    {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heights": [
+        372.12945965784013,
+        446.9532689520947,
+        526.1848262591791
+      ],
+      "fps": 60.1,
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  ],
+  "failures": [],
+  "health": {
+    "active": 5,
+    "now": 1797182628,
+    "sources": {
+      "lexplore": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182534
+      },
+      "station": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182533
+      },
+      "lake": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182537
+      },
+      "transit": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182595
+      },
+      "radar": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182534
+      },
+      "clouds": {
+        "status": "ok",
+        "live": false,
+        "success": 1797182536
+      },
+      "air": {
+        "status": "stale",
+        "live": false,
+        "success": 1797182534
+      },
+      "bikes": {
+        "status": "stale",
+        "live": false,
+        "success": 1797182534
+      },
+      "lime": {
+        "status": "coverage",
+        "live": false,
+        "success": null
+      },
+      "traffic": {
+        "status": "key",
+        "live": false,
+        "success": null
+      }
+    }
+  },
+  "final": {
+    "active": 5,
+    "now": 1797182674,
+    "sources": {
+      "lexplore": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182534
+      },
+      "station": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182533
+      },
+      "lake": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182537
+      },
+      "transit": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182655
+      },
+      "radar": {
+        "status": "ok",
+        "live": true,
+        "success": 1797182534
+      },
+      "clouds": {
+        "status": "ok",
+        "live": false,
+        "success": 1797182536
+      },
+      "air": {
+        "status": "stale",
+        "live": false,
+        "success": 1797182534
+      },
+      "bikes": {
+        "status": "stale",
+        "live": false,
+        "success": 1797182654
+      },
+      "lime": {
+        "status": "coverage",
+        "live": false,
+        "success": null
+      },
+      "traffic": {
+        "status": "key",
+        "live": false,
+        "success": null
+      }
+    }
+  }
+}
