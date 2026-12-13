@@ -62,7 +62,7 @@
   background: #e1edff;
   color: #192840;
 }
-.layerToggle,
+.discover,
 .rideList {
   position: absolute;
   top: 94px;
@@ -223,8 +223,10 @@
     right: 10px;
     left: auto;
   }
-  .layerToggle {
+  .discover {
     top: 66px;
+  }
+  .layerToggle {
     font-size: 12px;
     height: 34px;
     padding: 0 13px;
@@ -357,4 +359,97 @@
   display: flex;
   align-items: center;
   gap: 16px;
+}
+.discover {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.discover button {
+  font-size: 13px;
+  border-radius: 22px;
+  font-weight: 620;
+  padding: 0 16px;
+  height: 40px;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.tourStart {
+  color: #fff;
+  background: linear-gradient(122deg, #1b3756f5, #102440f5);
+  box-shadow: var(--shadow);
+  border: 1px solid #ffffff45;
+}
+.tourStart small {
+  font-size: 11px;
+  font-weight: 650;
+  color: #a8eadb;
+  border-left: 1px solid #ffffff46;
+  padding-left: 9px;
+  margin-left: 2px;
+}
+.radarStart svg {
+  color: #1673bd;
+}
+.tourStart:hover {
+  background: #154676;
+}
+.radarStart:hover,
+.layerToggle[aria-expanded='true'] {
+  background: #e2f3ff;
+  color: #0b4a87;
+}
+.trafficSwitch {
+  border: 1px solid #ffffff47;
+  padding: 7px 11px;
+  backdrop-filter: blur(10px);
+}
+@media (max-width: 850px) {
+  .discover {
+    gap: 5px;
+  }
+  .discover button {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .discover .radarStart {
+    width: 34px;
+    padding: 0;
+  }
+  .discover .radarStart span,
+  .tourStart small {
+    display: none;
+  }
+  .app .trafficSwitch {
+    font-size: 10px;
+    padding: 5px 8px;
+    gap: 4px;
+  }
+}
+@media (max-width: 480px) {
+  .app .trafficSwitch {
+    max-width: 40vw;
+  }
+  .discover .layerToggle {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 34px;
+  }
+  .discover .tourStart {
+    font-size: 11px;
+    padding: 0 9px;
+  }
+}
+@media (max-width: 370px) {
+  .app .trafficSwitch {
+    top: 110px;
+  }
+  .app .map-tools,
+  .app .mobile-extra {
+    top: 148px;
+  }
 }

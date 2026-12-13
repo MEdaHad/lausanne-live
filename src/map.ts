@@ -5,7 +5,7 @@ import { Sky } from './sky'
 import type * as C from 'cesium'
 import { Forest } from './forest'
 import { RoadLight } from './roads'
-import { views, cameraView, type View } from './geo'
+import { views, opening, cameraView, type View } from './geo'
 declare global {
   const Cesium: typeof C
 }
@@ -172,10 +172,7 @@ export class City {
       console.error(e)
       warn('webgl')
     })
-    this.go(
-      cameraView(new URLSearchParams(location.search).get('v')) ?? [6.62882, 46.51095, 435, 200, -14],
-      true,
-    )
+    this.go(cameraView(new URLSearchParams(location.search).get('v')) ?? opening, true)
     Cesium.CesiumTerrainProvider.fromUrl(terrain, { requestVertexNormals: true })
       .then((t) => {
         if (!this.widget.isDestroyed()) this.scene.terrainProvider = t

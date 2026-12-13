@@ -6,7 +6,7 @@ import { atmosphere } from './forecast'
 const sky = `
 uniform sampler2D colorTexture,depthTexture;
 in vec2 v_textureCoordinates;
-uniform float cover, sun, drift, rain, contactGain;
+uniform float cover, sun, drift, rain, contactGain, aerial;
 float hash21(vec2 p){
  vec3 p3=fract(p.xyx*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);
 }
@@ -33,7 +33,7 @@ void main(){
  vec2 p=loc+ray*.72+wind;
  float cloud=cloudField(p*.74)*.74+cloudField(ray*.34+loc*.3+wind*.6)*.26;
  float mask=smoothstep(.47,.77,cloud+cover*.66-.19)*smoothstep(.0,.085,h);
- vec3 blue=mix(haze,mix(vec3(.012,.027,.074),vec3(.21,.51,.83),sun),smoothstep(0.,.65,h));
+ vec3 blue=mix(haze,mix(vec3(.012,.027,.074),vec3(.18,.48,.822),sun),smoothstep(0.,.47,h));
  vec3 vapor=mix(vec3(1.,1.,.995),vec3(.43,.49,.59),smoothstep(.3,.86,cloud)*(.5+.5*cover))*(.105+.895*sun);
  blue+=vec3(.45,.18,.06)*(1.-smoothstep(.0,.28,h))*sun*(1.-sun)*3.;
  float halo=pow(max(0.,dot(dir,czm_sunDirectionWC)),45.);
@@ -59,7 +59,14 @@ void main(){
    col*=1.-contactGain*min(.32,occlusion*.115)*(1.-smoothstep(70.,125.,depth));
  }
  float fog=1.-exp(-depth*(.000041+cover*.00015+rain*.0011));
- col=mix(col,haze,min(.91,fog));
+ // Subtle filmic contrast and a cool atmospheric falloff, leaving UI and
+ // radar outside the high-contrast near-field grade.
+ float nearField=1.-smoothstep(150.,1500.,depth);
+ float luma=dot(col,vec3(.213,.715,.072));
+ vec3 graded=mix(vec3(luma),col,1.055);
+ graded+=.17*graded*(1.-graded)*(2.*graded-1.);
+ col=mix(col,graded,sun*nearField);
+ col=mix(col,haze,min(.91,fog)*(1.-.80*aerial));
  }
  out_FragColor=vec4(col,1.);
 }`
@@ -79,6 +86,7 @@ export class Sky {
         fragmentShader: sky,
         uniforms: {
           cover: () => this.cloud,
+          aerial: () => Math.min(1, Math.max(0, (city.camera.positionCartographic.height - 980) / 3200)),
           contactGain: city.small ? 0 : 1,
           sun: () => this.day,
           drift: () => this.drift,

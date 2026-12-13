@@ -1,3 +1,4 @@
+import { carPaint } from './carPaint'
 import { contact } from './contact'
 import type { City } from './map'
 import type * as C from 'cesium'
@@ -5,11 +6,46 @@ import { makePath, type Path } from './kit/ride.mjs'
 import { advanceLane } from './kit/traffic.mjs'
 import { matrix, local, plus, dist } from './corridor'
 import { redSignal, railWay, type StreetWay } from './streetData'
-type Cars = { id: number; length: number; s: number; v: number; desired: number; brake: boolean }
-type Lane = { path: Path; signals: { s: number; heading: number }[]; cars: Cars[]; same?: boolean }
+type Cars = {
+  id: number
+  length: number
+  s: number
+  v: number
+  desired: number
+  brake: boolean
+  previous?: number
+}
+type Lane = {
+  path: Path
+  signals: { s: number; heading: number }[]
+  cars: Cars[]
+  same?: boolean
+  way?: StreetWay
+}
 type Track = Omit<Lane, 'cars'> & { access: Uint8Array }
-const sizes = [3.94, 4.66, 5.06, 4.66, 3.94],
-  paint = ['#ac3221', '#234972', '#eee6d6', '#b1bbbe', '#253036', '#347779']
+// Dimensions and wheel radii match scripts/civilian.py (metres).
+const bodies = ['compact', 'saloon', 'van', 'estate', 'crossover']
+const radii = [0.307, 0.335, 0.358, 0.338, 0.351]
+const sizes = [4.03, 4.72, 5.04, 4.79, 4.36]
+const paint = [
+  '#af3031',
+  '#225e8e',
+  '#d4dce1',
+  '#384853',
+  '#446d71',
+  '#dfdfd5',
+  '#575c67',
+  '#eeeae1',
+  '#914735',
+  '#1f3445',
+  '#26645b',
+  '#d1d2d6',
+  '#234464',
+  '#406086',
+  '#d3bea0',
+  '#456c82',
+  '#8c253e',
+]
 export class Traffic {
   enabled = true
   private pool: { shadow: C.Primitive; model: C.Model; wheels: C.ModelNode[]; shader: C.CustomShader }[] = []
@@ -17,41 +53,32 @@ export class Traffic {
   private gone = false
   private ways: StreetWay[] = []
   private check = 0
+  private lastArea?: number[]
   private timer = 0
   private track?: Track
   constructor(private city: City) {
     city.streets.ready.then((ws) => {
       this.ways = ws.filter((w) => !railWay(w) && w.width > 5.6 && !w.bus && w.points.length > 26)
     })
-    const specs = [
-      ['compact', '-1.25095', '1.2214'],
-      ['saloon', '-1.4795500000000001', '1.4446'],
-      ['van', '-1.60655', '1.5685999999999998'],
-    ]
     for (let i = 0; i < (city.small ? 9 : 17); i++) {
-      const [name, ...wheel] = specs[[0, 1, 2, 1, 0][i % 5]]
+      const name = bodies[i % bodies.length]
       const shader = new Cesium.CustomShader({
+        lightingModel: Cesium.LightingModel.UNLIT,
         uniforms: {
           u_carPaint: {
             type: Cesium.UniformType.VEC3,
             value: Cesium.Cartesian3.fromArray(
-              Cesium.Color.fromCssColorString(paint[i % 6])
+              Cesium.Color.fromCssColorString(paint[i % paint.length])
                 .toBytes()
                 .map((x) => (x / 255) ** 2.2),
             ),
           },
           u_brake: { type: Cesium.UniformType.FLOAT, value: 0 },
           u_turn: { type: Cesium.UniformType.FLOAT, value: 0 },
+          u_light: { type: Cesium.UniformType.FLOAT, value: 1 },
           u_beam: { type: Cesium.UniformType.FLOAT, value: 0 },
         },
-        fragmentShaderText: `
- void fragmentMain(FragmentInput fsInput,inout czm_modelMaterial m){
- if(abs(m.roughness-.22)<.005 || distance(m.diffuse,vec3(.043,.075,.105))<.009){m.diffuse=u_carPaint;m.roughness=.26;m.emissive+=u_carPaint*(.54-.30*u_beam);}
- if(m.emissive.r>.04 && m.emissive.g<.04){
- m.emissive*=.5+u_brake*3.;
- if(fsInput.attributes.positionMC.x*u_turn>.1)m.emissive+=vec3(1.,.37,0.);
- }else if(m.emissive.g>.04)m.emissive*=.35+u_beam*2.;
- }`,
+        fragmentShaderText: carPaint,
       })
       Cesium.Model.fromGltfAsync({
         url: '/models/' + name + '.glb',
@@ -68,8 +95,8 @@ export class Traffic {
           }
           const wheels: C.ModelNode[] = []
           model.readyEvent.addEventListener(() => {
-            for (const y of wheel)
-              for (const x of ['L', 'R']) wheels.push(model.getNode('axle_' + x + '_' + y + '_rot'))
+            for (const axle of ['front', 'rear'])
+              for (const side of ['L', 'R']) wheels.push(model.getNode(axle + side))
           })
           model.show = false
           this.pool[i] = {
@@ -85,6 +112,7 @@ export class Traffic {
   corridor(track?: Track) {
     this.track = track
     this.check = 0
+    this.lastArea = undefined
     this.lanes = []
     if (!track) return
     this.lanes.push({ ...track, cars: [], same: true })
@@ -117,13 +145,21 @@ export class Traffic {
   private populate() {
     const [x, y] = this.city.read(),
       p = local(this.city.camera.positionWC)
+    if (!this.ways.length || (this.lastArea && dist(this.lastArea, p) < 128)) return
+    this.lastArea = p
     const distance = (w: StreetWay) => Math.hypot((w.points[0][0] - x) * 76720, (w.points[0][1] - y) * 111170)
     const keep = this.track ? 2 : 0
+    const prior = this.lanes.slice(keep)
     this.lanes = this.lanes.slice(0, keep)
     for (const w of this.ways
       .filter((w) => distance(w) < 460 && !w.one)
       .sort((a, b) => distance(a) - distance(b))) {
       if (this.lanes.length >= keep + 4) break
+      const existing = prior.find((l) => l.way === w)
+      if (existing) {
+        this.lanes.push(existing)
+        continue
+      }
       const raw = w.points.map((pt) => local(Cesium.Cartesian3.fromDegrees(...pt)))
       if (this.track && raw.some((a, i) => i % 6 === 0 && this.nearMain(a))) continue
       const path = makePath(raw)
@@ -138,7 +174,7 @@ export class Traffic {
       }
       const lane = makePath(points)
       if (dist(p, lane.at(0)) > 540) continue
-      this.lanes.push({ path: lane, signals, cars: [] })
+      this.lanes.push({ path: lane, signals, cars: [], way: w })
     }
   }
   private nearMain(p: number[]) {
@@ -154,7 +190,7 @@ export class Traffic {
     }
     if (performance.now() > this.check) {
       this.populate()
-      this.check = performance.now() + 35000
+      this.check = performance.now() + 1500
     }
     const ids = new Set(this.lanes.flatMap((l) => l.cars.map((c) => c.id)))
     for (let i = 0; i < this.pool.length; i++) {
@@ -185,6 +221,7 @@ export class Traffic {
         const barriers = lane.signals.filter((a) => redSignal(0, 0, a.heading)).map((a) => a.s - 3)
         if (bus && lane.same) barriers.push(bus.tail)
         for (const c of lane.cars) {
+          c.previous = c.s
           const ahead = lane.path.at(c.s + 6)
           if (reservations.some((p) => dist(p, ahead) < 3.6)) barriers.push(c.s + 3)
         }
@@ -195,30 +232,35 @@ export class Traffic {
       }
     }
     for (const p of this.pool) if (p) p.shadow.show = p.model.show = false
+    const camera = local(this.city.camera.positionWC)
     for (const lane of this.lanes)
       for (const c of lane.cars) {
         const entry = this.pool[c.id]
         if (!entry) continue
         const { model, wheels, shader } = entry
-        const { position, forward } = lane.path.pose(c.s, 3),
-          d = lane.path.pose(Math.min(c.s + 9, lane.path.length)).forward
+        const s = c.s - (c.s - (c.previous ?? c.s)) * (1 - this.timer / 0.05)
+        const { position, forward } = lane.path.pose(s, 3),
+          d = lane.path.pose(Math.min(s + 9, lane.path.length)).forward
         const turn = forward[1] * d[0] - forward[0] * d[1]
-        const range = dist(position, local(this.city.camera.positionWC))
+        const range = dist(position, camera)
         if (range > 450 || range < 1.8) continue
         model.show = entry.shadow.show = true
         entry.shadow.modelMatrix = matrix(plus(position, [0, 0, 0.052]), forward)
-        model.modelMatrix = matrix(plus(position, [0, 0, 0.025 + 0.009 * Math.sin(c.s * 0.71)]), forward)
+        model.modelMatrix = matrix(plus(position, [0, 0, 0.016 + 0.003 * Math.sin(s * 0.71)]), forward)
         shader.setUniform('u_brake', Number(c.brake || c.v < 0.35))
         shader.setUniform(
           'u_turn',
           Math.abs(turn) > 0.26 && performance.now() % 850 < 420 ? Math.sign(turn) : 0,
         )
+        shader.setUniform('u_light', this.city.sky.day * (1 - this.city.sky.cloud * 0.18))
         shader.setUniform('u_beam', Number(this.city.sky.day < 0.5 || this.city.sky.rain > 0.08))
         if (range < 70)
           for (const w of wheels)
             if (w) {
-              const wheel = Cesium.Matrix3.fromRotationX(-c.s / 0.335)
-              if (!w.name.includes('_-'))
+              const wheel = Cesium.Matrix3.fromRotationX(
+                ((w.name.endsWith('L') ? 1 : -1) * s) / radii[c.id % 5],
+              )
+              if (w.name.startsWith('front'))
                 Cesium.Matrix3.multiply(Cesium.Matrix3.fromRotationY(turn * 0.48), wheel, wheel)
               w.matrix = Cesium.Matrix4.multiplyByMatrix3(w.originalMatrix, wheel, new Cesium.Matrix4())
             }

@@ -13,6 +13,8 @@ import {
   ShipWheel,
   ArrowRight,
   CloudSun,
+  CloudRain,
+  Radar,
   CarFront,
   ChevronLeft,
   ChevronRight,
@@ -53,7 +55,7 @@ import {
 } from 'lucide-react'
 import '@fontsource-variable/inter'
 import { City } from './map'
-import { views, anchor } from './geo'
+import { views, anchor, opening } from './geo'
 import {
   defaults,
   distance,
@@ -408,7 +410,7 @@ function App() {
     showLayers(false)
     modeTo(m)
     if (m === 'map') city?.go(views.Ouchy)
-    if (m === 'explore') city?.go([6.62882, 46.51095, 435, 200, -14])
+    if (m === 'explore') city?.go(opening)
   }
   useEffect(() => {
     if (city && mode === 'street' && !riding) return walk(city)
@@ -634,7 +636,11 @@ function App() {
                 className="temperature"
                 title={txt('MétéoSuisse · Pully', 'MeteoSwiss · Pully', 'MeteoSchweiz · Pully')}
               >
-                <CloudSun size={18} />
+                {weather && s.station && t - weather.at < s.station.info.limit && (weather.rain ?? 0) > 0 ? (
+                  <CloudRain size={18} />
+                ) : (
+                  <CloudSun size={18} />
+                )}
                 {weather && s.station && t - weather.at < s.station.info.limit
                   ? numberText(weather.temperature, lang, 1) + '°'
                   : '—'}
@@ -668,10 +674,39 @@ function App() {
             </div>
           </header>
           {!riding && !panel && !selected && (
-            <button className="layerToggle glass" aria-expanded={layers} onClick={() => showLayers(!layers)}>
-              <Layers3 size={18} />
-              {txt('Couches', 'Layers', 'Ebenen')}
-            </button>
+            <div className="discover">
+              <button
+                className="layerToggle glass"
+                aria-expanded={layers}
+                onClick={() => showLayers(!layers)}
+              >
+                <Layers3 size={18} />
+                {txt('Couches', 'Layers', 'Ebenen')}
+              </button>
+              {mode === 'explore' && !layers && !service.choice && !offer && (
+                <>
+                  <button className="tourStart" onClick={startTour} data-tour-start>
+                    <Play size={14} fill="currentColor" />
+                    {txt('Visite guidée', 'City tour', 'Stadtrundgang')}
+                    <small>45 s</small>
+                  </button>
+                  <button
+                    className="radarStart glass"
+                    aria-label={txt('Radar de pluie', 'Rain radar', 'Regenradar')}
+                    onClick={() => {
+                      menu('weather')
+                      setIndex(-1)
+                      toggle('radar', l.radar || 78)
+                      city?.go([6.624, 46.475, 11300, 0, -68])
+                      bookmark('')
+                    }}
+                  >
+                    <Radar size={18} />
+                    <span>{txt('Radar de pluie', 'Rain radar', 'Regenradar')}</span>
+                  </button>
+                </>
+              )}
+            </div>
           )}
           <nav className="rail glass" aria-label={txt('Couches', 'Layers', 'Ebenen')}>
             {groups.map((k) => {
@@ -974,7 +1009,7 @@ function App() {
               ))}
             </div>
           )}
-          {!riding && (
+          {!riding && tour < 0 && (
             <button className="trafficSwitch" aria-pressed={cars} onClick={() => setCars(!cars)}>
               <CarFront size={15} />
               {lex.cars}

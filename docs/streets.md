@@ -30,3 +30,9 @@ Surface widths use OSM width or lane tags where possible, then class defaults. S
 ## Station approach display correction
 
 During the IC5 review, sampling the highest available swisstopo terrain at 5 m intervals along the alignment found terrain up to 0.83 m above the smoothed track near 700 m west of Lausanne station. A smooth local display correction reaches 1.34 m near that point and tapers to zero outside the affected approach. Both the rail ribbons and vehicle path read the same adjusted heights. The original sampled data stays unchanged. The compensation is graphical and is unsuitable for railway engineering. The far banks and paths beneath bridges can still clip at coarser terrain levels.
+
+## Street materials and vehicles
+
+The five shapes in `scripts/civilian.py` use one shell and one wheel primitive per model. Each wheel node can rotate independently. The shader uses a material index for the paint, glass, trim, lamp and wheel surfaces. Reflections approximate the sky and street, without a second scene pass. The animation interpolates the fixed 20 Hz simulation steps. The short civilian routes remain illustrative.
+
+The [CC0 Poly Haven materials](https://polyhaven.com/license) are served locally. The road texture is a 512 px version of [Asphalt 02](https://polyhaven.com/a/asphalt_02). The shared 1024 px branch atlas uses [Fir Tree 01](https://polyhaven.com/a/fir_tree_01) twigs and [Tree Small 02](https://polyhaven.com/a/tree_small_02) leaves. Each survey instance has a stable rotation and three levels of detail. No image requests go to the texture provider during exploration.

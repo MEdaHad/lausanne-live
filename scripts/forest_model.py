@@ -69,7 +69,7 @@ def mesh(detail):
     return vertices, colors, indices
 
 
-def write_glb(path, trees, origin, mesh_factory=mesh):
+def write_glb(path, trees, origin, mesh_factory=mesh, varied=False):
     data = bytearray()
     views, accessors, nodes, meshes = [], [], [], []
     extension = "EXT_mesh_gpu_instancing"
@@ -91,7 +91,7 @@ def write_glb(path, trees, origin, mesh_factory=mesh):
                 "bufferView": len(views) - 1,
                 "componentType": 5123 if index else 5126,
                 "count": len(array),
-                "type": "SCALAR" if index else "VEC3",
+                "type": "SCALAR" if index else f"VEC{array.shape[1]}",
                 "min": np.atleast_1d(array.min(axis=0)).tolist(),
                 "max": np.atleast_1d(array.max(axis=0)).tolist(),
             }
@@ -100,6 +100,12 @@ def write_glb(path, trees, origin, mesh_factory=mesh):
 
     offsets = translations(trees, origin)
     scales = trees[:, [4, 3, 4]]
+    if varied:
+        # A stable orientation around the local vertical, shared by all LODs.
+        theta = np.arange(len(scales)) * 2.399963
+        zero = np.zeros_like(theta)
+        yaw = np.column_stack((zero, np.sin(theta), zero, np.cos(theta)))
+        scales[:, 2] *= 0.9 + 0.1 * np.cos(theta * 3.0)
     for detail in range(3):
         if detail == 0 or detail == 2:
             count = len(trees) if detail == 0 else max(1, int((trees[:, 4] >= 5).sum()))
@@ -107,15 +113,17 @@ def write_glb(path, trees, origin, mesh_factory=mesh):
                 "TRANSLATION": accessor(offsets[:count]),
                 "SCALE": accessor(scales[:count]),
             }
-        vertices, colors, indices = mesh_factory(detail)
+            if varied:
+                attrs["ROTATION"] = accessor(yaw[:count])
+        vertices, colors, indices, *uv = mesh_factory(detail)
+        vertex_data = {"POSITION": accessor(vertices), "COLOR_0": accessor(colors)}
+        if uv:
+            vertex_data["TEXCOORD_0"] = accessor(uv[0])
         meshes.append(
             {
                 "primitives": [
                     {
-                        "attributes": {
-                            "POSITION": accessor(vertices),
-                            "COLOR_0": accessor(colors),
-                        },
+                        "attributes": vertex_data,
                         "indices": accessor(indices, True),
                         "material": 0,
                     }
@@ -142,7 +150,9 @@ def write_glb(path, trees, origin, mesh_factory=mesh):
         "scenes": [{"nodes": [0, 1, 2]}],
         "nodes": nodes,
         "meshes": meshes,
-        "materials": [{"extensions": {"KHR_materials_unlit": {}}}],
+        "materials": [
+            {"doubleSided": varied, "extensions": {"KHR_materials_unlit": {}}}
+        ],
         "accessors": accessors,
         "bufferViews": views,
         "buffers": [{"byteLength": len(data)}],

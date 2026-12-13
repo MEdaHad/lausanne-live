@@ -89,10 +89,10 @@ test('matching nonempty FR EN DE keys', () => {
     for (const t of Object.values(d)) assert.ok(t?.trim())
   }
 })
-test('11 GLB containers, internal buffers only, named geometry', () => {
+test('13 GLB containers, internal buffers only, named geometry', () => {
   const dir = new URL('../public/models/', import.meta.url)
   const files = readdirSync(dir).filter((n) => n.endsWith('.glb'))
-  assert.equal(files.length, 11)
+  assert.equal(files.length, 13)
   for (const file of files) {
     const b = readFileSync(new URL(file, dir))
     assert.equal(b.toString('ascii', 0, 4), 'glTF')

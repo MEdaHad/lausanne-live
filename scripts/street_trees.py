@@ -9,14 +9,12 @@ import math
 from pathlib import Path
 
 import numpy as np
-from forest_model import mesh, write_glb
+from forest_model import write_glb
 from scipy.spatial import cKDTree
 
 
 def branching(detail):
-    if detail != 0:
-        return mesh(detail)
-    positions, colors, indices = [], [], []
+    positions, colors, indices, uv = [], [], [], []
 
     def tube(a, b, width, tip, sides=4):
         delta = np.subtract(b, a)
@@ -32,54 +30,83 @@ def branching(detail):
                 positions.append(
                     center + radius * (u * math.cos(angle) + v * math.sin(angle))
                 )
-                colors.append([0.117, 0.081, 0.052])
+                colors.append([0.109, 0.074, 0.047])
+                uv.append((-1, 0))
             indices.extend([p, q, p + 1, q, q + 1, p + 1])
 
-    def leaves(center, radius, height):
-        n = 6
-        for j, (level, w) in enumerate(
-            [(-1.0, 0.01), (-0.38, 0.86), (0.37, 1), (0.95, 0.03)]
-        ):
-            offset = len(positions)
-            for k in range(n):
-                a = math.tau * (k + j * 0.27) / n
-                r = radius * w * (1 + 0.19 * math.sin(a * 4 + center[0] * 34))
-                positions.append(
-                    [
-                        center[0] + r * math.cos(a),
-                        center[1] + level * height,
-                        center[2] - r * math.sin(a),
-                    ]
-                )
-                colors.append(
-                    np.array([0.127, 0.237, 0.089])
-                    * (1 + 0.45 * level + 0.13 * math.sin(a * 2))
-                )
-                if j:
-                    i, t = offset + k, offset + (k + 1) % n
-                    indices.extend([i - n, t - n, i, i, t - n, t])
+    def spray(base, peak, along, size, tone):
+        # Intersecting, inclined branch sprays, with UVs local to one atlas cell.
+        start = len(positions)
+        side = np.array([math.cos(along), 0, math.sin(along)]) * size
+        for v, center in enumerate((np.array(base), np.array(peak))):
+            for x in range(2):
+                positions.append(center + side * (2 * x - 1))
+                colors.append(np.array([0.17, 0.29, 0.086]) * tone * (0.52 + v * 0.6))
+                uv.append((x, v))
+        indices.extend(start + n for n in (0, 1, 2, 1, 3, 2))
 
-    tube((0, -0.29, 0), (0.016, 0.31, 0.02), 0.091, 0.043, 7)
-    tube((0.016, 0.31, 0.02), (-0.05, 0.78, 0.05), 0.043, 0.021, 6)
-    for j in range(8):
-        angle = j * 2.39996
-        r = 0.73 - j * 0.059
-        c, s = math.cos(angle), math.sin(angle)
-        h = 0.375 + j * 0.058
-        base = (0.01, 0.26 + j * 0.039, 0.02)
-        fork = (r * 0.57 * c, h, r * 0.57 * s)
-        tip = (r * c, h + 0.1, r * s)
-        side = (r * (0.83 * c - 0.33 * s), h + 0.155, r * (0.83 * s + 0.33 * c))
-        tube(base, fork, 0.032, 0.021)
-        tube(fork, tip, 0.021, 0.008, 3)
-        tube(fork, side, 0.017, 0.005, 3)
-        tube(tip, (r * c + 0.21 * s, h + 0.169, r * s - 0.21 * c), 0.009, 0.002, 3)
-        tube(tip, (r * c - 0.106 * s, h + 0.19, r * s + 0.106 * c), 0.009, 0.002, 3)
-        tube(
-            side, (side[0] + 0.126 * c, h + 0.205, side[2] + 0.126 * s), 0.006, 0.001, 3
-        )
-        leaves(tip, 0.36 + j * 0.012, 0.137)
-    return positions, colors, indices
+    if detail < 2:
+        tube((0, -0.29, 0), (0.016, 0.32, 0.02), 0.073, 0.046, 6 if not detail else 4)
+        tube((0.016, 0.32, 0.02), (-0.035, 0.75, 0.05), 0.046, 0.009)
+    if detail == 2:
+        for j in range(3):
+            spray((0, 0.10, 0), (0, 1, 0), j * math.pi / 3, 1.05, 0.96)
+        spray((-0.91, 0.53, 0), (0.91, 0.76, 0), math.pi / 2, 0.99, 0.94)
+    elif detail == 1:
+        for j in range(7):
+            a = j * 2.39996
+            c, s = math.cos(a), math.sin(a)
+            h = 0.27 + j * 0.043
+            spray(
+                (0, h, 0),
+                (0.89 * c, h + 0.40, 0.89 * s),
+                a + 1.57,
+                0.67,
+                0.72 + h * 0.50,
+            )
+        for j in range(2):
+            spray((0, 0.39, 0), (0.01, 1, 0), j * 1.57, 0.81, 1.03)
+    else:
+        for j in range(11):
+            a = j * 2.39996
+            c, s = math.cos(a), math.sin(a)
+            h = 0.26 + j * 0.04
+            r = 0.82 - 0.0048 * (j - 2) ** 2
+            base = (0.01, h, 0.02)
+            fork = (0.50 * r * c, h + 0.094, 0.50 * r * s)
+            tip = (0.87 * r * c, h + 0.194, 0.87 * r * s)
+            tube(base, fork, 0.032 - j * 0.0015, 0.014, 4)
+            tube(fork, tip, 0.015, 0.004, 3)
+            for k in (-1, 1):
+                angle = a + k * 0.46
+                x, z = math.cos(angle), math.sin(angle)
+                off = (r * x * 0.88, h + 0.174, r * z * 0.88)
+                tube(fork, off, 0.011, 0.003, 3)
+                spray(
+                    fork,
+                    (1.2 * r * x, h + 0.255 + 0.025 * k, 1.2 * r * z),
+                    angle + 1.57,
+                    0.36,
+                    0.62 + h * 0.55,
+                )
+            spray(
+                fork,
+                (0.97 * r * c, h + 0.334, 0.97 * r * s),
+                a + 0.28,
+                0.34,
+                0.68 + h * 0.72,
+            )
+            if j < 8:
+                spray(
+                    fork,
+                    (1.25 * r * c, h + 0.116, 1.25 * r * s),
+                    a + 1.57,
+                    0.38,
+                    0.68 + h * 0.71,
+                )
+        for j in range(3):
+            spray((-0.02, 0.63, 0), (0.04, 1, 0.08), j * 1.047, 0.42, 1.11)
+    return positions, colors, indices, uv
 
 
 def regenerate():
@@ -109,6 +136,7 @@ def regenerate():
             crowns,
             tile["origin"],
             mesh_factory=branching,
+            varied=True,
         )
     print(
         index["count"] - excluded, "rendered,", excluded, "on-lane patches suppressed"

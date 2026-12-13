@@ -2,9 +2,11 @@
 
 Follow a Lausanne trolleybus from above the rooftops down to the street. Change seats, look out either window, or pick a metro or train. The 3D city runs in a browser, with French, English and German controls.
 
-[**Download the free release**](https://github.com/MEdaHad/lausanne-live/releases/latest) · [**Screenshots and checks**](docs/services/verification.md) · [**Data sources**](docs/services.md)
+[**Explore Lausanne Live**](https://lausanne-live.vercel.app/) · [**Original 3.2 download**](https://github.com/MEdaHad/lausanne-live/releases/latest) · [**Screenshots and checks**](docs/services/verification.md) · [**Data sources**](docs/services.md)
 
 ![Third-person view of a line 2 trolleybus in Lausanne](docs/services/chase.jpg)
+
+Start the **45-second city tour** to see Ouchy, the station, Flon and the Cathedral. Open **Rain radar** to inspect recent precipitation frames and the Pully observations. For aerial exploration use **Map** and the eight place shortcuts, then return to **Street view**. The moving civilian cars are simulated. The separate measured traffic layer requires an authorized data source.
 
 ### What is live?
 
@@ -102,4 +104,4 @@ Map and captures © swisstopo and © OpenStreetMap contributors. Transit data fr
 
 ## Distribution
 
-You can download and run this release locally for free. The data, imagery and dependencies retain their original terms. See the [attribution page](public/credits.html) for provider links and the [transport notes](docs/transport.md) for the Swiss timetable and OpenStreetMap data. This is an independent visualization. Check operator information before travelling.
+You can explore the hosted site or download and run this release locally for free. The data, imagery and dependencies retain their original terms. See the [attribution page](public/credits.html) for provider links and the [transport notes](docs/transport.md) for the Swiss timetable and OpenStreetMap data. This is an independent visualization. Check operator information before travelling.

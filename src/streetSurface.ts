@@ -1,7 +1,27 @@
+// One shared photometric texture for every street cell. The high frequencies
+// are only useful within a few metres of the lens.
+export function pavementMaterial() {
+  return new Cesium.Material({
+    translucent: false,
+    fabric: {
+      uniforms: { pavement: '/materials/road.webp' },
+      source: `
+        float grit(vec2 st) {
+          return texture(pavement,fract(st)).g;
+        }
+      `,
+    },
+  })
+}
+
 /** One opaque program serves a streamed tile, including signal lamps. */
-export function roadAppearance(uniforms: { u_wetness: number; u_darkness: number; u_phase: number }) {
+export function roadAppearance(
+  uniforms: { u_wetness: number; u_darkness: number; u_phase: number },
+  material: ReturnType<typeof pavementMaterial>,
+) {
   return Object.assign(
     new Cesium.Appearance({
+      material,
       translucent: false,
       closed: false,
       renderState: { depthTest: { enabled: true }, depthMask: true, cull: { enabled: false } },
@@ -58,26 +78,45 @@ export function roadAppearance(uniforms: { u_wetness: number; u_darkness: number
           vec2 offset=vec2(uv.x-side*max(.9,param-.83),mod(lamp+17.5,35.)-17.5);
           float pool=exp(-dot(offset,offset)*.018);
           glow=u_darkness*pool*vec3(.275,.197,.098);
-          float broad=noise(uv*vec2(.86,.29));
-          float fine=noise(uv*31.);
-          float aggregate=(fine-.5)*.15*nearWeight+(broad-.5)*.06;
-          wet=u_wetness*(.27+.73*smoothstep(.3,.88,broad));
-          paint=vec3(.294,.30,.314)+aggregate;
+          float broad=noise(uv*vec2(.81,.32));
+          float fine=noise(uv*10.);
+          vec2 roadUV=uv*vec2(.145,.17)+vec2(seed*.405,seed*.317);
+          float stone=grit(roadUV);
+          float close=1.-smoothstep(.012,.077,max(fwidth(uv.x),fwidth(uv.y)));
+          float aggregate=(stone-.4)*.49*close+(fine-.5)*.062*nearWeight+(broad-.5)*.052;
+          float variation=hash(vec2(seed,51.));
+          wet=u_wetness*(.28+.72*smoothstep(.18,.83,broad));
+          paint=mix(vec3(.268,.282,.305),vec3(.33,.327,.321),variation)+aggregate;
           if(param>0.){
             float x=abs(uv.x);
             float feather=min(.16,.005+range*.0008);
             float dash=(1.-smoothstep(.05,.05+feather,x))*step(mod(uv.y,6.),2.75);
             float border=smoothstep(param-.27,param-.27+feather,x)*(1.-smoothstep(param-.18,param-.18+feather,x));
-            paint=mix(paint,vec3(.89,.87,.80),max(dash,border)*(.84+.12*fine));
-            paint*=1.-.09*(1.-smoothstep(.005,.13,abs(abs(x-param*.5)-.79)));
-            paint*=1.-.24*smoothstep(param-.15,param,x);
+            float wear=abs(abs(x-param*.5)-.79);
+            float rut=(1.-smoothstep(.055,.29,wear));
+            paint*=1.-rut*(.065+.065*broad);
+            wet*=1.-.31*rut;
+            // Drainage channel and short cast-iron slats by the kerb.
+            float gutter=smoothstep(param-.40,param-.28,x);
+            paint=mix(paint,vec3(.37,.367,.35)+aggregate*.8,gutter*.6);
+            float drain=mod(uv.y+seed,23.);
+            if(drain<.54 && x>param-.356 && x<param-.03){
+              paint=vec3(.175,.178,.19);
+              if(drain>.045&&drain<.49&&x>param-.32&&x<param-.06)
+                paint*=.34+.58*step(.49,fract(drain*16.));
+            }
+            float stripe=max(dash,border)*(.71+.2*fine+.07*stone);
+            paint=mix(paint,vec3(.91,.888,.803),stripe);
+            paint*=1.-.31*smoothstep(param-.18,param,x);
           }
         }else if(id==1||id==2){
           vec2 cell=uv*(id==1?vec2(2.,1.5):vec2(.1,1.));
+          if (id==1)cell.x+=.5*mod(floor(cell.y),2.);
           vec2 tile=abs(fract(cell)-.5);
           float joint=smoothstep(.466,.5,max(tile.x,tile.y));
           paint=(id==1?vec3(.56,.542,.519):vec3(.72,.715,.67))+.055*(hash(floor(cell))-.5);
-          paint*=1.-.35*joint*nearWeight;
+          paint+=.067*nearWeight*(noise(uv*18.)-.54);
+          paint*=1.-.46*joint*nearWeight;
           wet=u_wetness*.62;
         }else if(id==3){
           float stone=noise(uv*15.);
@@ -89,7 +128,7 @@ export function roadAppearance(uniforms: { u_wetness: number; u_darkness: number
         }else if(id==5)paint=vec3(.235,.24,.255);
         else if(id==6){
           if(mod(uv.x+.25,1.)>.49)discard;
-          paint=vec3(.99,.77,.14)*(.78+.22*noise(uv*9.));
+          paint=vec3(1.,.772,.16)*(.77+.17*noise(uv*9.)+.095*grit(uv*.17));
           wet=u_wetness*.44;
         }else if(id==7)paint=vec3(.116,.129,.143);
         else if(id<=10){

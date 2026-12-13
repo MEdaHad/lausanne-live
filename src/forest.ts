@@ -25,6 +25,14 @@ export class Forest {
     lightingModel: Cesium.LightingModel.UNLIT,
     uniforms: {
       u_afterDark: { type: Cesium.UniformType.FLOAT, value: 0 },
+      u_branches: {
+        type: Cesium.UniformType.SAMPLER_2D,
+        value: new Cesium.TextureUniform({
+          url: '/materials/branches.webp',
+          repeat: false,
+          minificationFilter: Cesium.TextureMinificationFilter.LINEAR_MIPMAP_LINEAR,
+        }),
+      },
       u_month: { type: Cesium.UniformType.FLOAT, value: new Date().getMonth() + 1 },
     },
     varyings: { v_leafTone: Cesium.VaryingType.FLOAT, v_branch: Cesium.VaryingType.VEC3 },
@@ -41,28 +49,35 @@ export class Forest {
       void fragmentMain(FragmentInput fsInput, inout czm_modelMaterial material) {
         vec3 p = fsInput.attributes.positionEC;
         vec3 n = normalize(cross(dFdx(p), dFdy(p)));
-        float light = 0.81 + 0.5 * max(dot(n, czm_sunDirectionEC), 0.);
-        float nearTree=1.-smoothstep(65.,240.,length(p));
-        vec3 base=material.diffuse;
-        if(base.g>base.r){
-          vec3 leaf=mix(vec3(.58,.73,.83), vec3(1.54,1.21,.87), v_leafTone);
-          bool winter=u_month>=12.||u_month<=3.;
+        vec2 uv=fsInput.attributes.texCoord_0;
+        float range=length(p);
+        float light=.86+.29*abs(dot(n,czm_sunDirectionEC));
+        if(uv.x>=0.){
+          // Atlas quads represent individual, sloping branches. No camera-facing
+          // billboards or alpha sorting. Keep coverage as mip levels get smaller.
+          bool fir=v_leafTone<.34;
+          bool winter=(u_month==12.||u_month<=3.);
           bool autumn=u_month>=9.&&u_month<12.;
-          bool seasonal=v_leafTone>.18;
-          float cluster=canopyGrain(floor(v_branch*vec3(11.,31.,11.)));
-          float detail=canopyGrain(floor(v_branch*vec3(37.,98.,37.)));
-          float grain=.38*cluster+.62*detail;
-          if (winter&&seasonal){
-            if (grain<.74 || nearTree>.27) discard;
-          }else if(nearTree>.01 && grain<nearTree*.24)discard;
-          if(autumn&&seasonal) leaf=vec3(2.01,.71,.27)*(.6+.75*v_leafTone);
-          if(winter&&seasonal) leaf=vec3(1.14,.48,.79)*(.51+.49*v_leafTone);
-          material.diffuse*=leaf*(1.+nearTree*(grain-.62)*1.14);
+          bool bare=winter&&v_leafTone>.53;
+          vec2 cell=fir?vec2(1.,1.):bare?vec2(0.,0.):v_leafTone<.61?vec2(0.,1.):vec2(1.,0.);
+          vec2 at=(cell+clamp(uv,.006,.994))*.5;
+          vec4 spray=texture(u_branches,at);
+          float threshold=mix(.43,bare?.085:.205,smoothstep(20.,185.,range));
+          if(spray.a<threshold) discard;
+          vec3 tint=mix(vec3(.74,.94,1.02),vec3(1.15,1.06,.79),v_leafTone);
+          if(fir)tint=mix(vec3(.44,.75,.91),vec3(.8,.97,.76),v_leafTone*2.9);
+          if((autumn||winter)&&!fir&&v_leafTone>.46)
+             tint=mix(vec3(1.43,1.03,.56),vec3(2.32,.57,.30),v_leafTone);
+          float occlusion=clamp(material.diffuse.g*3.68,.24,1.26);
+          vec3 leaf=pow(max(spray.rgb,vec3(.01)),vec3(1.94));
+          material.diffuse=leaf*tint*occlusion*1.28;
+          // Keep twig silhouettes readable against sunlit buildings.
+          if(bare)material.diffuse*=.80;
         }else{
-          float bark=canopyGrain(floor(v_branch*vec3(180.,20.,180.)));
-          material.diffuse*=.82+.35*bark;
+          float bark=canopyGrain(floor(v_branch*vec3(64.,2.,64.)));
+          material.diffuse*=.6+.48*bark;
         }
-        material.diffuse*=light*mix(vec3(1.), vec3(.075,.125,.27), u_afterDark);
+        material.diffuse*=light*mix(vec3(1.),vec3(.12,.175,.315),u_afterDark);
       }`,
   })
 

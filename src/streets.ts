@@ -1,5 +1,5 @@
 import type * as C from 'cesium'
-import { roadAppearance } from './streetSurface'
+import { roadAppearance, pavementMaterial } from './streetSurface'
 import { streetMesh } from './streetGeometry'
 import { gareWestClearance, railWay, closest, type StreetWay } from './streetData'
 export { redSignal, type StreetWay } from './streetData'
@@ -24,6 +24,7 @@ export class Streets {
   private off: () => void
   private loader = new AbortController()
   private next = 0
+  private readonly pavement = pavementMaterial()
   private uniforms = { u_wetness: 0, u_darkness: 0, u_phase: 0 }
   ready: Promise<StreetWay[]>
 
@@ -120,7 +121,7 @@ export class Streets {
       if (!geom) continue
       const primitive = new Cesium.Primitive({
         geometryInstances: new Cesium.GeometryInstance({ geometry: geom }),
-        appearance: roadAppearance(this.uniforms),
+        appearance: roadAppearance(this.uniforms, this.pavement),
         asynchronous: false,
         compressVertices: false,
         allowPicking: false,
@@ -138,6 +139,7 @@ export class Streets {
     this.loader.abort()
     this.off()
     for (const tile of this.visible) if (tile.primitive) this.scene.primitives.remove(tile.primitive)
+    this.pavement.destroy()
     this.tiles.clear()
     this.visible.clear()
   }

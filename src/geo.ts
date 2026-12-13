@@ -2,6 +2,7 @@ export const anchor = [6.6323, 46.5197]
 export const envelope = [6.52, 46.47, 6.73, 46.59]
 // WGS84 camera positions, ellipsoidal height, heading and pitch in degrees.
 export type View = [number, number, number, number, number]
+export const opening: View = [6.62867, 46.51061, 430, 200, -11.7]
 export const views: Record<string, View> = {
   Ouchy: [6.6267, 46.4973, 1170, 5, -28.8],
   Gare: [6.6271, 46.51195, 837, 16, -40],
